@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Tasyakuran Aqiqah Muhammad Arfan</title>
+<meta name="description" content="Undangan tasyakuran aqiqah Muhammad Arfan — Minggu, 7 Februari 2027, Kramatwatu, Serang, Banten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#dcefe4; --mint2:#bfe3d2; --deep:#1e5c46; --deep2:#14402f;
+  --gold:#b98a2f; --gold2:#d9b45c; --paper:#fdfbf4; --ink:#234034; --muted:#5d7268;
+  --line:rgba(185,138,47,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--mint);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;margin:0}
+button,a.btn{min-height:44px}
+img,svg{max-width:100%}
+
+/* falling stars & leaves */
+#fall{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.piece{position:absolute;top:-40px;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(112vh) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){.piece{animation:none;display:none}html{scroll-behavior:auto}}
+
+/* shared ornament */
+.arch{position:relative;border:1.5px solid var(--line);border-radius:999px 999px 18px 18px;padding:14px}
+.arch::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:999px 999px 14px 14px;pointer-events:none}
+.crescent{width:44px;height:44px;margin:0 auto}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.68rem;font-weight:700;color:var(--gold);text-align:center}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px auto;max-width:260px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
+.divider span{color:var(--gold);font-size:.8rem}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:80;background:
+  radial-gradient(120% 70% at 50% 0%,#f2fbf5 0%,var(--mint) 55%,var(--mint2) 100%);
+  display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .7s ease,visibility .7s}
+#cover.open{opacity:0;visibility:hidden}
+.cover-card{width:min(430px,100%);text-align:center;background:rgba(253,251,244,.72);backdrop-filter:blur(4px)}
+.cover-inner{padding:38px 26px 32px}
+.bismillah{font-family:Amiri,serif;font-size:1.7rem;color:var(--deep);line-height:1.6}
+.cover-card .label{margin-top:14px;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cover-card h1{font-size:clamp(2.1rem,9vw,2.9rem);line-height:1.15;color:var(--deep2);margin-top:8px}
+.cover-date{margin-top:10px;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:.85rem}
+.guest{margin-top:26px;font-size:.85rem;color:var(--muted)}
+.guest strong{display:block;margin-top:4px;font-size:1.15rem;color:var(--deep2);font-family:Marcellus,serif;font-weight:400}
+#openBtn{margin-top:22px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;
+  font:inherit;font-weight:700;padding:14px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(20,64,47,.3)}
+#openBtn:active{transform:scale(.98)}
+
+/* layout */
+main{max-width:680px;margin:0 auto}
+section{padding:64px 22px;text-align:center;position:relative}
+section.alt{background:var(--paper)}
+section h2{font-size:clamp(1.7rem,6vw,2.3rem);color:var(--deep2);margin-top:10px}
+.lead{color:var(--muted);line-height:1.75;max-width:520px;margin:16px auto 0;font-size:.97rem}
+.arabic{font-family:Amiri,serif;font-size:1.45rem;line-height:2;color:var(--deep);max-width:520px;margin:22px auto 0}
+.quote-src{font-size:.8rem;color:var(--gold);font-weight:700;letter-spacing:.12em;margin-top:10px}
+
+/* baby profile */
+.baby-frame{width:min(300px,78vw);margin:28px auto 0;background:linear-gradient(180deg,#eef8f1,#d7ecdf)}
+.baby-frame .arch{border-radius:999px 999px 18px 18px}
+.baby-name{font-size:clamp(2rem,8vw,2.7rem);color:var(--deep2);margin-top:26px}
+.born{display:inline-block;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.85rem;font-weight:600;color:var(--deep)}
+.parents{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;max-width:520px;margin:30px auto 0}
+.parents .who{background:#fff;border:1px solid rgba(30,92,70,.14);border-radius:16px;padding:18px 10px}
+.parents .role{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.parents .name{font-family:Marcellus,serif;font-size:1.25rem;color:var(--deep2);margin-top:6px}
+.parents .amp{font-family:Amiri,serif;font-size:1.6rem;color:var(--gold)}
+
+/* countdown */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px;margin:28px auto 0}
+.count div{background:var(--deep);color:#fff;border-radius:16px;padding:16px 4px 12px}
+.count b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:1.7rem;line-height:1}
+.count span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint2)}
+
+/* event */
+.event-card{max-width:480px;margin:28px auto 0;background:#fff;border:1px solid rgba(30,92,70,.14);border-radius:20px;padding:30px 24px}
+.event-card .day{font-family:Marcellus,serif;font-size:1.5rem;color:var(--deep2)}
+.event-card .big-date{font-size:3.4rem;font-family:Marcellus,serif;color:var(--gold);line-height:1.1}
+.event-card p{color:var(--muted);line-height:1.7;margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding:13px 26px;border-radius:999px;
+  background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--deep);border:1.5px solid var(--deep)}
+.mapwrap{max-width:560px;margin:26px auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#e8f2ec}
+.mapwrap iframe{display:block;width:100%;height:320px;border:0}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:28px auto 0}
+.tile{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.tile svg{display:block;width:100%;height:auto}
+.tile figcaption{padding:10px 8px;font-size:.8rem;color:var(--muted);font-weight:600}
+figure{margin:0}
+
+/* envelope + rsvp */
+.bank{max-width:440px;margin:18px auto 0;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;border-radius:20px;padding:26px 22px;text-align:left}
+.bank .bank-name{letter-spacing:.24em;font-size:.72rem;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.bank .num{font-family:Marcellus,serif;font-size:1.65rem;letter-spacing:.06em;margin-top:8px}
+.bank .holder{color:var(--mint2);font-size:.88rem;margin-top:4px}
+.bank button{margin-top:16px;background:#fff;color:var(--deep2);border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+form{max-width:480px;margin:26px auto 0;text-align:left;display:grid;gap:12px}
+label{font-size:.85rem;font-weight:700;color:var(--deep)}
+input,select,textarea{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid rgba(30,92,70,.25);border-radius:12px;
+  font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+form .btn{margin-top:4px;width:100%}
+.wishes{max-width:480px;margin:26px auto 0;display:grid;gap:12px;text-align:left}
+.wish{background:#fff;border:1px solid rgba(30,92,70,.14);border-radius:16px;padding:16px 18px}
+.wish b{color:var(--deep2)}
+.wish .tag{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-left:8px}
+.wish p{margin:6px 0 0;color:var(--muted);line-height:1.65;font-size:.92rem}
+#thanks{display:none;max-width:480px;margin:18px auto 0;background:#e7f4ec;border:1px solid var(--mint2);color:var(--deep2);
+  border-radius:14px;padding:14px 18px;font-weight:600;font-size:.92rem}
+
+footer{padding:56px 22px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;background:var(--deep2);color:var(--mint)}
+footer h2{color:#fff}
+footer p{color:var(--mint2);line-height:1.75;max-width:480px;margin:14px auto 0;font-size:.94rem}
+footer .fam{margin-top:24px;font-family:Marcellus,serif;font-size:1.2rem;color:var(--gold2)}
+.sample-note{margin-top:30px;font-size:.75rem;color:rgba(191,227,210,.65)}
+
+/* music button */
+#musicBtn{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;
+  width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold2);background:var(--deep);color:#fff;font-size:1.25rem;
+  cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(20,64,47,.35)}
+#musicBtn.show{display:flex}
+#musicBtn.spin{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#musicBtn.spin{animation:none}}
+#yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px}
+.reveal{opacity:.25;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* --- motion khas aqiqah --- */
+/* mainan gantung bayi (mobile crib) berayun */
+.mobile-crib{position:absolute;top:0;left:50%;transform:translateX(-50%);width:210px;height:96px;pointer-events:none;z-index:3}
+.cover-inner{padding-top:82px}
+.mobile-crib .bar{position:absolute;top:10px;left:15px;right:15px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
+.hang{position:absolute;top:12px;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate}
+.hang::before{content:"";display:block;width:1.5px;height:44px;margin:0 auto;background:rgba(185,138,47,.65)}
+.hang svg{display:block;margin:-2px auto 0}
+.hang.h1{left:22px}.hang.h2{left:50%;margin-left:-20px;animation-duration:4.3s;animation-delay:-1.2s}
+.hang.h3{right:22px;animation-duration:3.1s;animation-delay:-.6s}
+.hang.h2::before{height:58px}.hang.h3::before{height:38px}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+/* tirai lengkung mihrab terbuka berlapis */
+.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,#eef8f1,var(--mint2));transition:transform 1.15s cubic-bezier(.7,0,.25,1)}
+.curtain::after{content:"";position:absolute;inset:14px;border:1.5px solid var(--line)}
+.curtain.left{left:0;border-radius:0 999px 0 0}.curtain.left::after{border-radius:0 999px 0 0;border-left:0}
+.curtain.right{right:0;border-radius:999px 0 0 0}.curtain.right::after{border-radius:999px 0 0 0;border-right:0}
+#cover .cover-card{position:relative;z-index:1;transition:transform 1.15s cubic-bezier(.7,0,.25,1),opacity .9s ease}
+#cover.open .curtain.left{transform:translateX(-104%)}
+#cover.open .curtain.right{transform:translateX(104%)}
+#cover.open .cover-card{transform:scale(.9) translateY(26px);opacity:0}
+#cover.open{transition:opacity .5s ease .85s,visibility 0s linear 1.35s}
+/* bintang berkelip + awan bergeser */
+.twinkle{position:absolute;pointer-events:none;animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.75) rotate(0deg)}to{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.cloud{position:absolute;pointer-events:none;opacity:.75;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+#cover{overflow:hidden}
+/* domba kecil berjalan di penutup */
+.sheep-lane{position:relative;height:74px;margin-top:34px;overflow:hidden;border-top:1px dashed rgba(217,180,92,.45)}
+.sheep{position:absolute;bottom:6px;left:0;width:84px;animation:walk 30s linear infinite}
+.sheep .bob{animation:bob .55s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateX(-100px)}to{transform:translateX(min(92vw,620px))}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){
+  .hang,.twinkle,.cloud,.sheep,.sheep .bob{animation:none}
+  .curtain,#cover .cover-card{transition:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="fall" aria-hidden="true"></div>
+<div id="yt" aria-hidden="true"></div>
+
+<!-- SAMPUL -->
+<div id="cover" role="dialog" aria-label="Sampul undangan">
+  <div class="curtain left" aria-hidden="true"></div>
+  <div class="curtain right" aria-hidden="true"></div>
+  <svg class="cloud" style="top:6%;left:4%" width="110" height="44" viewBox="0 0 110 44" aria-hidden="true"><path d="M28 38a14 14 0 0 1 2-27 20 20 0 0 1 38-6 16 16 0 0 1 24 12 12 12 0 0 1-6 21Z" fill="#ffffff"/></svg>
+  <svg class="cloud" style="top:12%;right:3%;animation-duration:34s" width="88" height="36" viewBox="0 0 110 44" aria-hidden="true"><path d="M28 38a14 14 0 0 1 2-27 20 20 0 0 1 38-6 16 16 0 0 1 24 12 12 12 0 0 1-6 21Z" fill="#ffffff"/></svg>
+  <svg class="twinkle" style="top:16%;left:12%" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.2L23 12l-8.4 2.8L12 23l-2.6-8.2L1 12l8.4-2.8Z" fill="#d9b45c"/></svg>
+  <svg class="twinkle" style="top:24%;right:10%;animation-delay:-1s" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.2L23 12l-8.4 2.8L12 23l-2.6-8.2L1 12l8.4-2.8Z" fill="#b98a2f"/></svg>
+  <svg class="twinkle" style="bottom:14%;left:8%;animation-delay:-1.8s" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.2L23 12l-8.4 2.8L12 23l-2.6-8.2L1 12l8.4-2.8Z" fill="#d9b45c"/></svg>
+  <svg class="twinkle" style="bottom:20%;right:14%;animation-delay:-.5s" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.2L23 12l-8.4 2.8L12 23l-2.6-8.2L1 12l8.4-2.8Z" fill="#d9b45c"/></svg>
+  <div class="cover-card arch">
+    <div class="mobile-crib" aria-hidden="true">
+      <div class="bar"></div>
+      <div class="hang h1"><svg width="34" height="34" viewBox="0 0 100 100"><path d="M62 8a42 42 0 1 0 30 62A34 34 0 0 1 62 8Z" fill="#d9b45c"/></svg></div>
+      <div class="hang h2"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 1l2.6 8.2L23 12l-8.4 2.8L12 23l-2.6-8.2L1 12l8.4-2.8Z" fill="#b98a2f"/></svg></div>
+      <div class="hang h3"><svg width="44" height="26" viewBox="0 0 110 64"><path d="M28 56a16 16 0 0 1 2-31 24 24 0 0 1 44-8 19 19 0 0 1 28 14 14 14 0 0 1-7 25Z" fill="#bfe3d2" stroke="#8fc7ab" stroke-width="3"/></svg></div>
+    </div>
+    <div class="cover-inner">
+      <svg class="crescent" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8a42 42 0 1 0 30 62A34 34 0 0 1 62 8Z" fill="#d9b45c"/><path d="M76 14l3.2 7.8L87 25l-7.8 3.2L76 36l-3.2-7.8L65 25l7.8-3.2Z" fill="#b98a2f"/></svg>
+      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="label">Tasyakuran Aqiqah</p>
+      <h1>Muhammad<br>Arfan</h1>
+      <p class="cover-date">MINGGU · 7 FEBRUARI 2027</p>
+      <div class="divider"><span>✦</span></div>
+      <p class="guest">Kepada Yth. Bapak/Ibu/Saudara/i
+        <strong id="guestName">Tamu Undangan</strong>
+      </p>
+      <button id="openBtn" type="button">✉&nbsp; Buka Undangan</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- PEMBUKA -->
+  <section class="alt">
+    <div class="reveal">
+      <p class="eyebrow">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <h2>Alhamdulillah, Telah Lahir<br>Putra Kami</h2>
+      <p class="lead">Dengan memanjatkan puji syukur ke hadirat Allah SWT, kami bermaksud
+      menyelenggarakan tasyakuran aqiqah putra kami. Merupakan suatu kehormatan dan kebahagiaan
+      bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <p class="arabic" lang="ar" dir="rtl">بَارَكَ اللهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ</p>
+      <p class="lead"><em>“Semoga Allah memberkahimu pada anak yang dikaruniakan kepadamu, engkau pun
+      bersyukur kepada Sang Pemberi, ia mencapai dewasa, dan engkau dikaruniai baktinya.”</em></p>
+      <p class="quote-src">DOA UNTUK BAYI YANG BARU LAHIR</p>
+    </div>
+  </section>
+
+  <!-- PROFIL BAYI -->
+  <section>
+    <div class="reveal">
+      <p class="eyebrow">Putra Kami</p>
+      <div class="baby-frame arch">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Ilustrasi bayi tidur di bulan sabit">
+          <rect width="300" height="300" fill="#eef8f1"/>
+          <circle cx="52" cy="56" r="3" fill="#d9b45c"/><circle cx="248" cy="44" r="4" fill="#d9b45c"/>
+          <circle cx="266" cy="110" r="3" fill="#b98a2f"/><circle cx="36" cy="130" r="3" fill="#b98a2f"/>
+          <path d="M70 60l2.4 6 6 2.4-6 2.4L70 77l-2.4-6.2-6-2.4 6-2.4Z" fill="#d9b45c"/>
+          <path d="M232 78l2.4 6 6 2.4-6 2.4-2.4 6.2-2.4-6.2-6-2.4 6-2.4Z" fill="#d9b45c"/>
+          <path d="M196 62a104 104 0 1 0 44 128A86 86 0 0 1 196 62Z" fill="#e9cf8f"/>
+          <ellipse cx="150" cy="196" rx="72" ry="34" fill="#bfe3d2"/>
+          <path d="M84 196a66 30 0 0 1 132 0Z" fill="#8fc7ab"/>
+          <circle cx="150" cy="158" r="34" fill="#f6cfae"/>
+          <path d="M116 152a34 34 0 0 1 68 0l0-6a34 30 0 0 0-68 0Z" fill="#1e5c46"/>
+          <circle cx="150" cy="120" r="7" fill="#d9b45c"/>
+          <path d="M132 160q6 5 12 0M156 160q6 5 12 0" stroke="#7a4b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M143 174q7 6 14 0" stroke="#b5654d" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="126" cy="170" r="6" fill="#f3a68f" opacity=".7"/><circle cx="174" cy="170" r="6" fill="#f3a68f" opacity=".7"/>
+          <path d="M96 252q10-16 26-18-2 16-14 22-8 4-12-4ZM204 252q-10-16-26-18 2 16 14 22 8 4 12-4Z" fill="#5da583"/>
+        </svg>
+      </div>
+      <h2 class="baby-name">Muhammad Arfan</h2>
+      <span class="born">Lahir · Sabtu, 2 Januari 2027</span>
+      <div class="parents">
+        <div class="who"><div class="role">Ayah</div><div class="name">Bapak Rizky</div></div>
+        <div class="amp" aria-hidden="true">&amp;</div>
+        <div class="who"><div class="role">Ibu</div><div class="name">Ibu Nadia</div></div>
+      </div>
+      <p class="lead">Semoga kelak menjadi anak yang saleh, sehat, cerdas, berbakti kepada kedua
+      orang tua, serta bermanfaat bagi agama, nusa, dan bangsa. Aamiin.</p>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN + ACARA -->
+  <section class="alt">
+    <div class="reveal">
+      <p class="eyebrow">Menghitung Hari</p>
+      <h2>Menuju Hari Bahagia</h2>
+      <div class="count" id="count" aria-label="Hitung mundur acara">
+        <div><b id="cd-d">–</b><span>Hari</span></div>
+        <div><b id="cd-h">–</b><span>Jam</span></div>
+        <div><b id="cd-m">–</b><span>Menit</span></div>
+        <div><b id="cd-s">–</b><span>Detik</span></div>
+      </div>
+
+      <div class="event-card">
+        <p class="eyebrow">Tasyakuran Aqiqah</p>
+        <div class="day" style="margin-top:10px">Minggu</div>
+        <div class="big-date">07</div>
+        <div class="day">Februari 2027</div>
+        <p><strong>Pukul 09.00 WIB – selesai</strong></p>
+        <div class="divider"><span>✦</span></div>
+        <p><strong>Rumah Bapak Rizky</strong><br>
+        Kp. Sukamaju RT 002 RW 003,<br>Kramatwatu, Serang, Banten</p>
+        <a class="btn ghost" id="calBtn" href="#" target="_blank" rel="noopener">＋ Simpan ke Kalender</a>
+      </div>
+
+      <div class="mapwrap">
+        <iframe title="Peta lokasi acara" loading="lazy"
+          src="https://www.google.com/maps?q=Kramatwatu%2C%20Serang%2C%20Banten&output=embed"></iframe>
+      </div>
+      <a class="btn" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Kp.+Sukamaju+RT+002+RW+003+Kramatwatu+Serang+Banten">📍 Buka Petunjuk Arah</a>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section>
+    <div class="reveal">
+      <p class="eyebrow">Galeri Kecil</p>
+      <h2>Momen Penuh Syukur</h2>
+      <div class="gallery">
+        <figure class="tile">
+          <svg viewBox="0 0 300 240" role="img" aria-label="Ilustrasi masjid dan bulan sabit">
+            <rect width="300" height="240" fill="#dcefe4"/>
+            <circle cx="248" cy="42" r="20" fill="#e9cf8f"/><circle cx="258" cy="36" r="17" fill="#dcefe4"/>
+            <rect x="70" y="130" width="160" height="86" fill="#fdfbf4"/>
+            <path d="M150 62a52 52 0 0 1 52 52H98a52 52 0 0 1 52-52Z" fill="#1e5c46"/>
+            <rect x="147" y="34" width="6" height="30" fill="#b98a2f"/><circle cx="150" cy="30" r="7" fill="#d9b45c"/>
+            <rect x="34" y="96" width="20" height="120" fill="#fdfbf4"/><path d="M44 66a16 16 0 0 1 16 30H28a16 16 0 0 1 16-30Z" fill="#1e5c46"/>
+            <rect x="246" y="96" width="20" height="120" fill="#fdfbf4"/><path d="M256 66a16 16 0 0 1 16 30h-32a16 16 0 0 1 16-30Z" fill="#1e5c46"/>
+            <path d="M132 216v-44a18 18 0 0 1 36 0v44Z" fill="#14402f"/>
+            <path d="M92 216v-30a12 12 0 0 1 24 0v30ZM184 216v-30a12 12 0 0 1 24 0v30Z" fill="#bfe3d2"/>
+            <rect y="216" width="300" height="24" fill="#8fc7ab"/>
+          </svg>
+          <figcaption>Doa terbaik untuk Arfan</figcaption>
+        </figure>
+        <figure class="tile">
+          <svg viewBox="0 0 300 240" role="img" aria-label="Ilustrasi tasbih dan daun">
+            <rect width="300" height="240" fill="#fdfbf4"/>
+            <circle cx="150" cy="112" r="72" fill="none" stroke="#d9b45c" stroke-width="3" stroke-dasharray="0.1 15" stroke-linecap="round"/>
+            <g fill="#1e5c46">
+              <circle cx="150" cy="40" r="9"/><circle cx="201" cy="61" r="9"/><circle cx="222" cy="112" r="9"/>
+              <circle cx="201" cy="163" r="9"/><circle cx="99" cy="163" r="9"/><circle cx="78" cy="112" r="9"/><circle cx="99" cy="61" r="9"/>
+            </g>
+            <circle cx="150" cy="184" r="11" fill="#b98a2f"/>
+            <path d="M150 195v22M138 217h24" stroke="#b98a2f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M52 200q8-20 28-24-2 20-16 28-9 5-12-4ZM248 200q-8-20-28-24 2 20 16 28 9 5 12-4Z" fill="#5da583"/>
+          </svg>
+          <figcaption>Dzikir &amp; rasa syukur</figcaption>
+        </figure>
+        <figure class="tile">
+          <svg viewBox="0 0 300 240" role="img" aria-label="Ilustrasi keranjang bayi">
+            <rect width="300" height="240" fill="#eef8f1"/>
+            <path d="M70 120a80 80 0 0 1 160 0" fill="none" stroke="#b98a2f" stroke-width="7"/>
+            <path d="M52 128h196l-18 74a16 16 0 0 1-16 12H86a16 16 0 0 1-16-12Z" fill="#8fc7ab"/>
+            <path d="M52 128h196l-5 22H57Z" fill="#1e5c46"/>
+            <circle cx="150" cy="104" r="30" fill="#f6cfae"/>
+            <path d="M120 100a30 30 0 0 1 60 0l0-5a30 26 0 0 0-60 0Z" fill="#d9b45c"/>
+            <path d="M134 106q5 4 10 0M156 106q5 4 10 0" stroke="#7a4b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="128" cy="114" r="5" fill="#f3a68f" opacity=".7"/><circle cx="172" cy="114" r="5" fill="#f3a68f" opacity=".7"/>
+            <path d="M96 172h108M104 192h92" stroke="#fdfbf4" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+          </svg>
+          <figcaption>Tidur yang nyenyak, Nak</figcaption>
+        </figure>
+        <figure class="tile">
+          <svg viewBox="0 0 300 240" role="img" aria-label="Ilustrasi lentera islami">
+            <rect width="300" height="240" fill="#14402f"/>
+            <circle cx="52" cy="46" r="3" fill="#d9b45c"/><circle cx="248" cy="60" r="3" fill="#d9b45c"/>
+            <circle cx="226" cy="34" r="2.5" fill="#fdfbf4"/><circle cx="76" cy="84" r="2.5" fill="#fdfbf4"/>
+            <path d="M150 18v26" stroke="#d9b45c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M118 70h64l-10-26h-44Z" fill="#b98a2f"/>
+            <path d="M112 70h76l8 84a14 14 0 0 1-14 16h-64a14 14 0 0 1-14-16Z" fill="#e9cf8f"/>
+            <path d="M150 92c14 18 20 30 20 44a20 20 0 1 1-40 0c0-14 6-26 20-44Z" fill="#f4a259"/>
+            <path d="M150 116c7 10 10 16 10 24a10 10 0 1 1-20 0c0-8 3-14 10-24Z" fill="#f7d154"/>
+            <rect x="122" y="170" width="56" height="12" rx="6" fill="#b98a2f"/>
+            <path d="M150 182v18" stroke="#d9b45c" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="150" cy="208" r="7" fill="#d9b45c"/>
+          </svg>
+          <figcaption>Cahaya untuk keluarga kecil kami</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMPLOP -->
+  <section class="alt">
+    <div class="reveal">
+      <p class="eyebrow">Tanda Kasih</p>
+      <h2>Amplop Digital</h2>
+      <p class="lead">Doa Bapak/Ibu/Saudara/i adalah hadiah terindah bagi kami. Namun apabila
+      berkenan memberikan tanda kasih, dapat melalui:</p>
+      <div class="bank">
+        <div class="bank-name">Bank Contoh · Aqiqah Arfan</div>
+        <div class="num" id="accNum">1234 5678 90</div>
+        <div class="holder">a.n. Rizky (contoh)</div>
+        <button type="button" id="copyBtn">Salin Nomor</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section>
+    <div class="reveal">
+      <p class="eyebrow">Konfirmasi Kehadiran</p>
+      <h2>RSVP &amp; Doa</h2>
+      <p class="lead">Mohon konfirmasi kehadiran dan titipkan doa terbaik untuk Muhammad Arfan.</p>
+      <form id="rsvpForm">
+        <label>Nama
+          <input id="fName" required maxlength="60" placeholder="Nama Bapak/Ibu/Saudara/i" autocomplete="name">
+        </label>
+        <label>Konfirmasi kehadiran
+          <select id="fAttend">
+            <option>Hadir</option>
+            <option>Berhalangan</option>
+            <option>Masih ragu</option>
+          </select>
+        </label>
+        <label>Ucapan &amp; doa
+          <textarea id="fMsg" required maxlength="400" placeholder="Barakallah… semoga Arfan menjadi anak yang saleh."></textarea>
+        </label>
+        <button class="btn" type="submit">Kirim Doa</button>
+      </form>
+      <div id="thanks" role="status"></div>
+      <div class="wishes" id="wishes">
+        <div class="wish"><b>Keluarga Besar</b><span class="tag">Hadir</span>
+          <p>Barakallah, selamat atas kelahiran Arfan. Semoga sehat selalu dan menjadi anak saleh kebanggaan ayah bundanya.</p></div>
+        <div class="wish"><b>Tetangga Sukamaju</b><span class="tag">Hadir</span>
+          <p>Alhamdulillah, turut berbahagia. Insya Allah hadir, semoga acaranya lancar dan penuh berkah.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <svg class="crescent" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8a42 42 0 1 0 30 62A34 34 0 0 1 62 8Z" fill="#d9b45c"/><path d="M76 14l3.2 7.8L87 25l-7.8 3.2L76 36l-3.2-7.8L65 25l7.8-3.2Z" fill="#fdfbf4"/></svg>
+    <h2 style="margin-top:16px">Jazakumullahu Khairan</h2>
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila
+    Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran serta doanya,
+    kami mengucapkan terima kasih.</p>
+    <p style="margin-top:18px">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p class="fam">Bapak Rizky &amp; Ibu Nadia<br>beserta Muhammad Arfan</p>
+    <div class="sheep-lane" aria-hidden="true">
+      <div class="sheep"><div class="bob">
+        <svg viewBox="0 0 120 84" width="84" height="59">
+          <rect x="34" y="52" width="7" height="24" rx="3" fill="#8a6d4b"/>
+          <rect x="76" y="52" width="7" height="24" rx="3" fill="#8a6d4b"/>
+          <g fill="#fdfbf4">
+            <circle cx="38" cy="40" r="17"/><circle cx="58" cy="30" r="19"/><circle cx="78" cy="38" r="17"/>
+            <circle cx="48" cy="48" r="16"/><circle cx="70" cy="50" r="15"/>
+          </g>
+          <ellipse cx="98" cy="40" rx="13" ry="11" fill="#6b4f35"/>
+          <circle cx="102" cy="37" r="2.4" fill="#fff"/>
+          <ellipse cx="90" cy="28" rx="7" ry="4.5" fill="#fdfbf4" transform="rotate(-24 90 28)"/>
+          <circle cx="24" cy="34" r="8" fill="#fdfbf4"/>
+        </svg>
+      </div></div>
+    </div>
+    <p class="sample-note">Contoh undangan aqiqah — data di halaman ini adalah data contoh untuk demo katalog.</p>
+  </footer>
+</main>
+
+<button id="musicBtn" type="button" aria-label="Putar atau jeda musik">♪</button>
+
+<script>
+(function(){
+  "use strict";
+  /* nama tamu dari ?to= */
+  var to = new URLSearchParams(location.search).get("to");
+  if (to && to.trim()) document.getElementById("guestName").textContent = to.trim().slice(0,80);
+
+  /* bintang & daun berjatuhan */
+  var fall = document.getElementById("fall");
+  var star = '<svg width="100%" height="100%" viewBox="0 0 24 24"><path d="M12 1l2.6 8.2L23 12l-8.4 2.8L12 23l-2.6-8.2L1 12l8.4-2.8Z" fill="#d9b45c"/></svg>';
+  var leaf = '<svg width="100%" height="100%" viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" fill="#7fb894"/><path d="M4 20C8 14 13 9 20 4" stroke="#4d8266" stroke-width="1.6" fill="none"/></svg>';
+  for (var i=0;i<22;i++){
+    var p=document.createElement("div"); p.className="piece";
+    var s=9+Math.random()*13;
+    p.style.width=s+"px"; p.style.height=s+"px";
+    p.style.left=(Math.random()*100)+"vw";
+    p.style.animationDuration=(9+Math.random()*9)+"s";
+    p.style.animationDelay=(-Math.random()*14)+"s";
+    p.innerHTML = i%3===0 ? leaf : star;
+    fall.appendChild(p);
+  }
+
+  /* musik: player YouTube tersembunyi, dimuat sebelum ketukan pertama */
+  var VIDEO_ID="9rF5iRb64so"; /* Shalawat Jibril — piano instrumental */
+  var yt=document.getElementById("yt");
+  yt.innerHTML='<iframe id="ytFrame" title="Musik latar" allow="autoplay; encrypted-media" '+
+    'src="https://www.youtube.com/embed/'+VIDEO_ID+'?enablejsapi=1&loop=1&playlist='+VIDEO_ID+'&controls=0&rel=0"></iframe>';
+  var playing=false;
+  function ytCmd(func){
+    var f=document.getElementById("ytFrame");
+    if(f&&f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");
+  }
+  var musicBtn=document.getElementById("musicBtn");
+  function setPlaying(on){
+    playing=on;
+    musicBtn.textContent = on ? "♪" : "✕";
+    musicBtn.classList.toggle("spin",on);
+    musicBtn.setAttribute("aria-label", on ? "Jeda musik" : "Putar musik");
+  }
+  musicBtn.addEventListener("click",function(){
+    if(playing){ ytCmd("pauseVideo"); setPlaying(false); }
+    else{ ytCmd("playVideo"); setPlaying(true); }
+  });
+
+  /* buka undangan */
+  document.getElementById("openBtn").addEventListener("click",function(){
+    document.getElementById("cover").classList.add("open");
+    document.body.classList.remove("locked");
+    musicBtn.classList.add("show");
+    ytCmd("playVideo"); setPlaying(true);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* countdown: Minggu 7 Februari 2027 09.00 WIB */
+  var target=new Date("2027-02-07T09:00:00+07:00").getTime();
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var diff=Math.max(0,target-Date.now());
+    document.getElementById("cd-d").textContent=Math.floor(diff/864e5);
+    document.getElementById("cd-h").textContent=pad(Math.floor(diff/36e5)%24);
+    document.getElementById("cd-m").textContent=pad(Math.floor(diff/6e4)%60);
+    document.getElementById("cd-s").textContent=pad(Math.floor(diff/1e3)%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* simpan ke kalender (Google Calendar) */
+  var cal="https://calendar.google.com/calendar/render?action=TEMPLATE"+
+    "&text="+encodeURIComponent("Tasyakuran Aqiqah Muhammad Arfan")+
+    "&dates=20270207T020000Z/20270207T050000Z"+
+    "&details="+encodeURIComponent("Tasyakuran aqiqah Muhammad Arfan, putra Bapak Rizky & Ibu Nadia.")+
+    "&location="+encodeURIComponent("Rumah Bapak Rizky, Kp. Sukamaju RT 002 RW 003, Kramatwatu, Serang, Banten");
+  document.getElementById("calBtn").href=cal;
+
+  /* salin nomor amplop */
+  var copyBtn=document.getElementById("copyBtn");
+  copyBtn.addEventListener("click",function(){
+    var num=document.getElementById("accNum").textContent.replace(/\s/g,"");
+    function done(){ copyBtn.textContent="Tersalin ✓"; setTimeout(function(){copyBtn.textContent="Salin Nomor";},2000); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(num).then(done,done); }
+    else done();
+  });
+
+  /* RSVP & doa (tampil di halaman ini) */
+  document.getElementById("rsvpForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("fName").value.trim();
+    var attend=document.getElementById("fAttend").value;
+    var msg=document.getElementById("fMsg").value.trim();
+    if(!name||!msg) return;
+    var div=document.createElement("div"); div.className="wish";
+    var b=document.createElement("b"); b.textContent=name;
+    var tag=document.createElement("span"); tag.className="tag"; tag.textContent=attend;
+    var p=document.createElement("p"); p.textContent=msg;
+    div.appendChild(b); div.appendChild(tag); div.appendChild(p);
+    var list=document.getElementById("wishes");
+    list.insertBefore(div,list.firstChild);
+    var thanks=document.getElementById("thanks");
+    thanks.textContent="Terima kasih, "+name+". Doanya sudah kami terima, semoga dibalas kebaikan oleh Allah SWT.";
+    thanks.style.display="block";
+    e.target.reset();
+  });
+
+  /* reveal saat scroll */
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+    },{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+  }
+})();
+</script>
+</body>
+</html>

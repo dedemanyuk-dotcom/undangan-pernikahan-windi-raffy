@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Undangan Ulang Tahun Naira ke-6 — Tema Unicorn</title>
+<meta name="description" content="Contoh undangan digital anak tema unicorn: ulang tahun Naira ke-6." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#5b3a6e; --ink-soft:#8a6b9e;
+    --pink:#ff6fa5; --pink-soft:#ff9ec6; --peach:#ffb37e; --sun:#ffd93d;
+    --mint:#7fe0b2; --sky:#6fcdf2; --lav:#a78bfa; --lav-soft:#c9b8ff;
+    --card:rgba(255,255,255,.88);
+    --shadow:0 18px 40px rgba(139,111,216,.20), 0 4px 14px rgba(255,111,165,.12);
+    --radius:28px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif; font-size:16.5px; line-height:1.65;
+    background:linear-gradient(180deg,#ffe9f4 0%,#f3eaff 34%,#e3f3ff 68%,#eafff3 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body.locked{overflow:hidden}
+  h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif; line-height:1.15; margin:0}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  img,svg{display:block}
+  ::selection{background:var(--pink-soft); color:#fff}
+
+  /* ---------- langit latar: awan melayang + bintang berkelip ---------- */
+  .sky{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .sky .cloud{position:absolute; opacity:.75; will-change:transform; animation:drift linear infinite}
+  .sky .cloud svg{width:100%; height:auto}
+  @keyframes drift{from{transform:translateX(-38vw)} to{transform:translateX(112vw)}}
+  .sky .tw{position:absolute; animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25; transform:scale(.7) rotate(0deg)}50%{opacity:1; transform:scale(1.15) rotate(20deg)}}
+
+  main{position:relative; z-index:1; max-width:580px; margin:0 auto; padding:0 18px 40px}
+
+  /* ---------- sampul ---------- */
+  #cover{
+    position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+    padding:24px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,#ffd9ec 0%,#f0e2ff 45%,#d9f1ff 100%);
+    transition:transform .9s cubic-bezier(.7,0,.2,1), opacity .9s ease;
+    overflow:hidden;
+  }
+  #cover.gone{transform:translateY(-104%); opacity:.4; pointer-events:none}
+  .cover-inner{position:relative; text-align:center; max-width:460px; width:100%}
+  .cover-rainbow{width:min(340px,84vw); margin:0 auto}
+  .cover-rainbow .band{fill:none; stroke-linecap:round; stroke-width:17; stroke-dasharray:100; stroke-dashoffset:100; animation:drawBand 1.5s ease forwards}
+  .cover-unicorn{width:min(215px,56vw); margin:-64px auto 0; position:relative; animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1.2deg)}}
+  .cover-kicker{font-weight:900; letter-spacing:.22em; text-transform:uppercase; font-size:.78rem; color:var(--lav); margin-top:14px}
+  .cover-name{font-size:clamp(3rem,15vw,4.6rem); font-weight:800; margin-top:2px;
+    background:linear-gradient(92deg,var(--pink),var(--peach) 30%,#e8b93d 48%,#3fbf8f 66%,var(--sky) 84%,var(--lav));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .cover-sub{font-family:"Baloo 2"; font-weight:700; font-size:1.28rem; color:var(--ink)}
+  .guest-box{margin:20px auto 0; background:var(--card); border:2px dashed var(--pink-soft); border-radius:20px; padding:13px 18px; max-width:360px; box-shadow:var(--shadow)}
+  .guest-box small{display:block; color:var(--ink-soft); font-weight:700; font-size:.85rem}
+  .guest-box strong{font-family:"Baloo 2"; font-size:1.3rem; font-weight:800; color:var(--pink); overflow-wrap:anywhere}
+  .btn-open{
+    margin-top:22px; border:0; border-radius:999px; padding:15px 36px;
+    font-family:"Baloo 2"; font-weight:800; font-size:1.12rem; color:#fff; letter-spacing:.02em;
+    background:linear-gradient(92deg,var(--pink),var(--lav));
+    box-shadow:0 14px 30px rgba(255,111,165,.42), inset 0 -3px 0 rgba(0,0,0,.12);
+    animation:pulseBtn 1.9s ease-in-out infinite;
+  }
+  .btn-open:active{transform:scale(.96)}
+  @keyframes pulseBtn{0%,100%{box-shadow:0 14px 30px rgba(255,111,165,.42), inset 0 -3px 0 rgba(0,0,0,.12)}50%{box-shadow:0 14px 42px rgba(255,111,165,.72), 0 0 0 9px rgba(255,158,198,.20), inset 0 -3px 0 rgba(0,0,0,.12)}}
+  .cover-hint{margin-top:13px; font-size:.86rem; color:var(--ink-soft); font-weight:700}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:34px; text-align:center}
+  .hero-kicker{font-weight:900; letter-spacing:.24em; text-transform:uppercase; font-size:.78rem; color:var(--lav)}
+  .scene{position:relative; width:100%; aspect-ratio:600/392; margin-top:6px}
+  .scene .rainbow{position:absolute; inset:0; width:100%; height:100%}
+  .rainbow .band{fill:none; stroke-linecap:round; stroke-width:27; stroke-dasharray:100; stroke-dashoffset:100}
+  body.opened .rainbow .band{animation:drawBand 1.7s cubic-bezier(.6,0,.3,1) forwards}
+  @keyframes drawBand{to{stroke-dashoffset:0}}
+  .rainbow-wrap{position:absolute; inset:0; transform-origin:50% 88%}
+  body.opened .rainbow-wrap{animation:rainbowPulse 4.6s ease-in-out 2.1s infinite}
+  @keyframes rainbowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+  .scene .base-cloud{position:absolute; bottom:-4%; width:34%; z-index:3; animation:cloudSway 5s ease-in-out infinite}
+  .scene .base-cloud.left{left:-4%}
+  .scene .base-cloud.right{right:-4%; animation-delay:-2.4s}
+  @keyframes cloudSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  #unicornRunner{position:absolute; left:0; top:0; width:39%; z-index:4; will-change:transform; cursor:pointer; background:none; border:0; padding:0; min-height:0}
+  #unicornRunner .bob{animation:none}
+  #unicornRunner.idle .bob{animation:bob 2.8s ease-in-out infinite}
+  .unicorn-svg{width:100%; height:auto; overflow:visible; filter:drop-shadow(0 10px 14px rgba(139,111,216,.28))}
+  /* gerak kaki gallop + sayap + ekor/rambut bergelombang */
+  .leg{transform-box:fill-box; transform-origin:50% 6%}
+  .running .leg{animation:gallop .34s ease-in-out infinite alternate}
+  .running .leg.d1{animation-delay:-.17s}
+  .running .leg.d2{animation-delay:-.08s}
+  .running .leg.d3{animation-delay:-.26s}
+  @keyframes gallop{from{transform:rotate(26deg)} to{transform:rotate(-30deg)}}
+  .wing{transform-box:fill-box; transform-origin:88% 92%}
+  .running .wing,.idle .wing{animation:flap 1.15s ease-in-out infinite}
+  .running .wing{animation-duration:.42s}
+  @keyframes flap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-17deg)}}
+  .mane,.tail{transform-box:fill-box; transform-origin:92% 12%}
+  .running .mane,.running .tail{animation:flow .5s ease-in-out infinite alternate}
+  @keyframes flow{from{transform:rotate(0deg)} to{transform:rotate(4.5deg)}}
+  .flank-star{transform-box:fill-box; transform-origin:center; animation:twinkle 2.2s ease-in-out infinite}
+  .hero-name{font-size:clamp(3.2rem,16vw,5rem); font-weight:800; margin-top:-6px;
+    background:linear-gradient(92deg,var(--pink),var(--peach) 30%,#e8b93d 48%,#3fbf8f 66%,var(--sky) 84%,var(--lav));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .age-badge{display:inline-flex; align-items:center; gap:8px; margin-top:8px; background:#fff; color:var(--pink);
+    font-family:"Baloo 2"; font-weight:800; font-size:1.15rem; padding:8px 22px; border-radius:999px;
+    box-shadow:var(--shadow); border:2px solid #ffd3e6}
+  .age-badge .n{font-size:1.7rem; line-height:1; color:var(--lav)}
+  .hero-date{margin-top:16px; font-weight:800; font-size:1.08rem}
+  .hero-date span{color:var(--pink)}
+  .tap-hint{margin-top:10px; font-size:.88rem; font-weight:700; color:var(--ink-soft)}
+
+  /* ---------- kartu & seksi ---------- */
+  section{margin-top:34px}
+  .card{background:var(--card); backdrop-filter:blur(6px); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:28px 24px; border:1.5px solid rgba(255,255,255,.9); text-align:center}
+  .sec-title{font-size:1.75rem; font-weight:800; color:var(--ink)}
+  .sec-title .hl{color:var(--pink)}
+  .sec-sub{color:var(--ink-soft); font-weight:600; margin:8px auto 0; max-width:44ch}
+  .divider{width:150px; margin:14px auto 0}
+  .divider .band{fill:none; stroke-linecap:round; stroke-width:7}
+
+  /* reveal memantul (elemen tetap terlihat sebelum animasi agar selalu bisa dijangkau) */
+  .reveal.in{animation:bounceIn .85s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes bounceIn{
+    0%{opacity:0; transform:translateY(46px) scale(.92)}
+    55%{opacity:1; transform:translateY(-9px) scale(1.02)}
+    75%{transform:translateY(4px) scale(.995)}
+    100%{opacity:1; transform:translateY(0) scale(1)}
+  }
+  .reveal.d1.in{animation-delay:.1s}.reveal.d2.in{animation-delay:.2s}.reveal.d3.in{animation-delay:.3s}
+
+  /* countdown */
+  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:22px}
+  .count .cell{border-radius:20px; padding:16px 4px 12px; color:#fff; box-shadow:inset 0 -4px 0 rgba(0,0,0,.10), 0 10px 20px rgba(139,111,216,.18)}
+  .count .cell:nth-child(1){background:linear-gradient(160deg,var(--pink-soft),var(--pink))}
+  .count .cell:nth-child(2){background:linear-gradient(160deg,var(--peach),#ff8a5c)}
+  .count .cell:nth-child(3){background:linear-gradient(160deg,#5fd3c7,#2fbfa8)}
+  .count .cell:nth-child(4){background:linear-gradient(160deg,var(--lav-soft),var(--lav))}
+  .count .num{font-family:"Baloo 2"; font-weight:800; font-size:clamp(1.7rem,8vw,2.3rem); line-height:1; display:inline-block}
+  .count .num.pop{animation:numPop .45s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes numPop{0%{transform:scale(1.35) rotate(-3deg)}100%{transform:scale(1)}}
+  .count .lab{font-size:.78rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; margin-top:5px; opacity:.95}
+
+  /* detail acara */
+  .big-date{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:20px}
+  .big-date .dow{font-family:"Baloo 2"; font-weight:800; font-size:1.25rem; color:var(--lav); text-align:right; line-height:1.2}
+  .big-date .dnum{font-family:"Baloo 2"; font-weight:800; font-size:4.4rem; line-height:.95; color:var(--pink)}
+  .big-date .my{font-family:"Baloo 2"; font-weight:800; font-size:1.25rem; color:var(--lav); text-align:left; line-height:1.2}
+  .detail-rows{margin-top:18px; display:grid; gap:12px; text-align:left}
+  .detail-row{display:flex; gap:14px; align-items:flex-start; background:#fff; border-radius:18px; padding:14px 16px; border:1.5px solid #f6e3f2}
+  .detail-row .ic{flex:0 0 44px; width:44px; height:44px; border-radius:14px; display:grid; place-items:center}
+  .detail-row .ic svg{width:26px; height:26px}
+  .detail-row b{display:block; font-family:"Baloo 2"; font-size:1.05rem}
+  .detail-row span{color:var(--ink-soft); font-weight:600; font-size:.95rem}
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px}
+  .btn{border:0; border-radius:999px; padding:13px 26px; font-family:"Baloo 2"; font-weight:800; font-size:1.02rem;
+    color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:9px; min-height:48px;
+    box-shadow:0 12px 24px rgba(139,111,216,.30), inset 0 -3px 0 rgba(0,0,0,.12); transition:transform .15s ease}
+  .btn:active{transform:scale(.95)}
+  .btn-pink{background:linear-gradient(92deg,var(--pink),#ff8a5c)}
+  .btn-lav{background:linear-gradient(92deg,var(--sky),var(--lav))}
+  .btn svg{width:20px; height:20px}
+
+  /* keseruan */
+  .fun-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px}
+  .fun{background:#fff; border-radius:22px; padding:20px 14px 16px; border:1.5px solid #f6e3f2}
+  .fun .art{width:76px; height:76px; margin:0 auto; animation:bob 3s ease-in-out infinite}
+  .fun:nth-child(2) .art{animation-delay:-.7s}.fun:nth-child(3) .art{animation-delay:-1.4s}.fun:nth-child(4) .art{animation-delay:-2.1s}
+  .fun b{display:block; font-family:"Baloo 2"; font-size:1.08rem; margin-top:10px}
+  .fun span{font-size:.9rem; color:var(--ink-soft); font-weight:600}
+
+  /* rsvp */
+  form.rsvp{margin-top:22px; display:grid; gap:13px; text-align:left}
+  .rsvp label{font-weight:900; font-size:.9rem; color:var(--ink)}
+  .rsvp input,.rsvp select,.rsvp textarea{
+    width:100%; margin-top:6px; font:inherit; font-weight:600; color:var(--ink);
+    background:#fff; border:2px solid #f3d9ec; border-radius:16px; padding:13px 16px; min-height:50px;
+    outline:none; transition:border-color .2s ease, box-shadow .2s ease; appearance:none;
+  }
+  .rsvp textarea{min-height:96px; resize:vertical}
+  .rsvp input:focus,.rsvp select:focus,.rsvp textarea:focus{border-color:var(--pink-soft); box-shadow:0 0 0 4px rgba(255,158,198,.22)}
+  .attend{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:6px}
+  .attend button{border:2px solid #f3d9ec; background:#fff; border-radius:16px; padding:11px 4px; font-weight:900; color:var(--ink-soft); font-size:.92rem; transition:all .18s ease}
+  .attend button[aria-pressed="true"]{background:linear-gradient(140deg,var(--pink-soft),var(--lav-soft)); border-color:transparent; color:#fff; transform:scale(1.04); box-shadow:0 8px 18px rgba(255,111,165,.35)}
+  .btn-submit{justify-content:center; width:100%}
+  .wishes{margin-top:24px; display:grid; gap:12px; text-align:left; max-height:380px; overflow-y:auto; padding-right:2px}
+  .wish{background:#fff; border-radius:18px; padding:14px 16px; border:1.5px solid #f6e3f2; animation:bounceIn .7s cubic-bezier(.2,1.4,.4,1) both}
+  .wish .who{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+  .wish .who b{font-family:"Baloo 2"; font-size:1.02rem}
+  .wish .tag{font-size:.72rem; font-weight:900; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:999px; color:#fff}
+  .tag.yes{background:#2fbfa8}.tag.maybe{background:#f0a13d}.tag.no{background:#c9a8d8}
+  .wish p{margin:5px 0 0; color:var(--ink-soft); font-weight:600; font-size:.95rem; overflow-wrap:anywhere}
+
+  footer{margin-top:40px; text-align:center; padding-bottom:26px}
+  footer .mini-unicorn{width:130px; margin:0 auto; animation:bob 3.2s ease-in-out infinite}
+  footer .thanks{font-family:"Baloo 2"; font-weight:800; font-size:1.5rem; margin-top:8px}
+  footer p{color:var(--ink-soft); font-weight:600; max-width:42ch; margin:8px auto 0}
+  footer .sample-note{margin-top:22px; font-size:.8rem; color:#b49cc4; font-weight:700}
+
+  /* tombol musik */
+  #musicBtn{
+    position:fixed; right:16px; z-index:40; width:54px; height:54px; border-radius:50%; border:0;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(140deg,var(--pink),var(--lav)); color:#fff;
+    box-shadow:0 12px 26px rgba(255,111,165,.45); display:grid; place-items:center;
+  }
+  #musicBtn svg{width:25px; height:25px}
+  #musicBtn.playing{animation:spinDisc 3.2s linear infinite}
+  @keyframes spinDisc{to{transform:rotate(360deg)}}
+  #ytHolder{position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; left:-10px; bottom:0}
+
+  /* sparkle */
+  .spark{position:fixed; z-index:60; pointer-events:none; will-change:transform,opacity}
+  .spark svg{width:100%; height:100%}
+
+  @media (min-width:760px){
+    main{padding-left:24px; padding-right:24px}
+    .card{padding:36px 38px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .rainbow .band,.cover-rainbow .band{stroke-dashoffset:0}
+    .reveal{opacity:1}
+    .sky .cloud{display:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ====== pustaka SVG: unicorn, awan, bintang ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="hornGold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb84d"/><stop offset=".55" stop-color="#ffd93d"/><stop offset="1" stop-color="#fff0a8"/>
+    </linearGradient>
+    <g id="cloudArt">
+      <ellipse cx="60" cy="42" rx="46" ry="26" fill="#ffffff"/>
+      <ellipse cx="38" cy="50" rx="30" ry="20" fill="#ffffff"/>
+      <ellipse cx="86" cy="50" rx="32" ry="21" fill="#ffffff"/>
+      <ellipse cx="62" cy="30" rx="28" ry="20" fill="#ffffff"/>
+      <ellipse cx="60" cy="56" rx="44" ry="14" fill="#f3e6fb" opacity=".65"/>
+    </g>
+    <path id="starArt" d="M12 0 L15 9 L24 9 L17 14.5 L19.5 24 L12 18.5 L4.5 24 L7 14.5 L0 9 L9 9 Z"/>
+    <g id="unicornArt">
+      <!-- ekor pelangi -->
+      <g class="tail" fill="none" stroke-linecap="round">
+        <path d="M54 66 Q18 44 4 66" stroke="#ff8fab" stroke-width="14"/>
+        <path d="M52 78 Q12 74 2 96" stroke="#a78bfa" stroke-width="13"/>
+        <path d="M56 90 Q24 102 14 124" stroke="#6fcdf2" stroke-width="12"/>
+        <path d="M58 58 Q30 34 12 40" stroke="#ffd93d" stroke-width="10"/>
+      </g>
+      <!-- kaki jauh -->
+      <g class="leg d2">
+        <path d="M74 106 L62 146" stroke="#ecd2e4" stroke-width="18" stroke-linecap="round"/>
+        <path d="M74 106 L62 146" stroke="#fbeef6" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="61" cy="148" r="8" fill="#c9b8ff"/>
+      </g>
+      <g class="leg d3">
+        <path d="M146 104 L158 144" stroke="#ecd2e4" stroke-width="18" stroke-linecap="round"/>
+        <path d="M146 104 L158 144" stroke="#fbeef6" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="159" cy="146" r="8" fill="#c9b8ff"/>
+      </g>
+      <!-- badan -->
+      <ellipse cx="108" cy="84" rx="61" ry="36" fill="#ffffff" stroke="#f0cfe2" stroke-width="3" transform="rotate(-3 108 84)"/>
+      <ellipse cx="104" cy="98" rx="44" ry="20" fill="#ffe9f4" opacity=".8"/>
+      <!-- sayap -->
+      <g class="wing">
+        <path d="M104 74 Q66 26 30 26 Q54 46 62 60 Q38 50 22 60 Q54 88 100 88 Z" fill="#c9b8ff" stroke="#a78bfa" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 76 Q72 44 46 42 Q64 58 70 68 Q52 62 40 68 Q66 86 98 86 Z" fill="#ffd3e6"/>
+        <path d="M96 78 Q78 58 60 56 Q74 68 78 74 Q66 72 58 76 Q78 86 94 84 Z" fill="#bdeaff"/>
+      </g>
+      <!-- pelana pelangi + bintang di badan -->
+      <path d="M84 58 Q108 48 132 58" fill="none" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/>
+      <path d="M86 66 Q108 57 130 66" fill="none" stroke="#ffd93d" stroke-width="6" stroke-linecap="round"/>
+      <path class="flank-star" d="M108 78 L111.5 88 L122 88 L113.5 94.5 L116.5 105 L108 98.5 L99.5 105 L102.5 94.5 L94 88 L104.5 88 Z" fill="#ffd93d" stroke="#f0a13d" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- surai -->
+      <g class="mane" fill="none" stroke-linecap="round">
+        <path d="M168 30 Q138 44 132 84 Q130 104 140 116" stroke="#ff8fab" stroke-width="15"/>
+        <path d="M160 26 Q126 40 120 78 Q117 98 126 112" stroke="#a78bfa" stroke-width="13"/>
+        <path d="M176 34 Q150 52 146 88" stroke="#6fcdf2" stroke-width="11"/>
+        <path d="M154 30 Q128 30 116 52" stroke="#ffd93d" stroke-width="10"/>
+      </g>
+      <!-- leher & kepala -->
+      <path d="M134 62 Q152 38 176 40 L172 86 Q152 100 132 90 Z" fill="#ffffff" stroke="#f0cfe2" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="182" cy="52" rx="31" ry="25" fill="#ffffff" stroke="#f0cfe2" stroke-width="3" transform="rotate(16 182 52)"/>
+      <ellipse cx="204" cy="65" rx="16" ry="12" fill="#ffe3ef" transform="rotate(16 204 65)"/>
+      <circle cx="209" cy="62" r="2.6" fill="#e88bb4"/>
+      <path d="M196 74 Q204 79 211 74" fill="none" stroke="#c97ba3" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- telinga -->
+      <path d="M162 36 L150 12 L174 24 Z" fill="#ffffff" stroke="#f0cfe2" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M161 31 L156 19 L168 25 Z" fill="#ffb3d1"/>
+      <!-- tanduk emas -->
+      <path d="M172 32 L198 0 L188 38 Z" fill="url(#hornGold)" stroke="#e8a93d" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M179 24 L190 27 M184 15 L194 18 M189 7 L197 9" stroke="#e8a93d" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- mata bahagia + pipi -->
+      <path d="M176 50 Q183 57 191 50" fill="none" stroke="#5b3a6e" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M178 54 L174 59 M190 54 L194 59" stroke="#5b3a6e" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="190" cy="64" rx="8" ry="5.4" fill="#ff9ec6" opacity=".75"/>
+      <!-- kaki dekat -->
+      <g class="leg">
+        <path d="M66 108 L50 146" stroke="#f0cfe2" stroke-width="19" stroke-linecap="round"/>
+        <path d="M66 108 L50 146" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="49" cy="149" r="8.6" fill="#ff8fab"/>
+      </g>
+      <g class="leg d1">
+        <path d="M138 106 L128 148" stroke="#f0cfe2" stroke-width="19" stroke-linecap="round"/>
+        <path d="M138 106 L128 148" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="127" cy="151" r="8.6" fill="#ff8fab"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<!-- ====== sampul ====== -->
+<div id="cover" role="dialog" aria-label="Sampul undangan">
+  <div class="cover-inner">
+    <svg class="cover-rainbow" viewBox="0 0 400 215" aria-hidden="true">
+      <path class="band" pathLength="100" style="stroke:#ff8fab; animation-delay:.05s" d="M30 205 A170 170 0 0 1 370 205"/>
+      <path class="band" pathLength="100" style="stroke:#ffb37e; animation-delay:.18s" d="M52 205 A148 148 0 0 1 348 205"/>
+      <path class="band" pathLength="100" style="stroke:#ffd93d; animation-delay:.31s" d="M74 205 A126 126 0 0 1 326 205"/>
+      <path class="band" pathLength="100" style="stroke:#7fe0b2; animation-delay:.44s" d="M96 205 A104 104 0 0 1 304 205"/>
+      <path class="band" pathLength="100" style="stroke:#6fcdf2; animation-delay:.57s" d="M118 205 A82 82 0 0 1 282 205"/>
+      <path class="band" pathLength="100" style="stroke:#a78bfa; animation-delay:.7s" d="M140 205 A60 60 0 0 1 260 205"/>
+      <use href="#cloudArt" x="-8" y="158" width="120" height="74"/>
+      <use href="#cloudArt" x="288" y="158" width="120" height="74"/>
+    </svg>
+    <svg class="cover-unicorn unicorn-svg" viewBox="0 0 228 168" aria-hidden="true"><use href="#unicornArt"/></svg>
+    <p class="cover-kicker">Undangan Ulang Tahun</p>
+    <h1 class="cover-name">Naira</h1>
+    <p class="cover-sub">berusia 6 tahun!</p>
+    <div class="guest-box">
+      <small>Kepada Bapak/Ibu/Saudara/i</small>
+      <strong id="guestName">Teman-teman tersayang</strong>
+    </div>
+    <button class="btn-open" id="openBtn" type="button">Buka Undangan</button>
+    <p class="cover-hint">Ketuk untuk membuka &amp; menyalakan musik</p>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ====== hero ====== -->
+  <header class="hero">
+    <p class="hero-kicker">Pesta Unicorn &amp; Pelangi</p>
+    <div class="scene" id="scene">
+      <div class="rainbow-wrap">
+        <svg class="rainbow" viewBox="0 0 600 392" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <path class="band" pathLength="100" style="stroke:#ff8fab; animation-delay:.05s" d="M48 378 A252 252 0 0 1 552 378"/>
+          <path class="band" pathLength="100" style="stroke:#ffb37e; animation-delay:.2s" d="M76 378 A224 224 0 0 1 524 378"/>
+          <path class="band" pathLength="100" style="stroke:#ffd93d; animation-delay:.35s" d="M104 378 A196 196 0 0 1 496 378"/>
+          <path class="band" pathLength="100" style="stroke:#7fe0b2; animation-delay:.5s" d="M132 378 A168 168 0 0 1 468 378"/>
+          <path class="band" pathLength="100" style="stroke:#6fcdf2; animation-delay:.65s" d="M160 378 A140 140 0 0 1 440 378"/>
+          <path class="band" pathLength="100" style="stroke:#a78bfa; animation-delay:.8s" d="M188 378 A112 112 0 0 1 412 378"/>
+        </svg>
+      </div>
+      <svg class="base-cloud left" viewBox="0 0 124 76" aria-hidden="true"><use href="#cloudArt"/></svg>
+      <svg class="base-cloud right" viewBox="0 0 124 76" aria-hidden="true"><use href="#cloudArt"/></svg>
+      <button id="unicornRunner" type="button" aria-label="Unicorn Naira — ketuk untuk berlari lagi">
+        <span class="bob" style="display:block">
+          <svg class="unicorn-svg" viewBox="0 0 228 168" aria-hidden="true"><use href="#unicornArt"/></svg>
+        </span>
+      </button>
+    </div>
+    <h2 class="hero-name">Naira</h2>
+    <div><span class="age-badge">Ulang tahun ke-<span class="n">6</span></span></div>
+    <p class="hero-date">Minggu, <span>28 Februari 2027</span> · pukul 15.00 WIB</p>
+    <p class="tap-hint">Psst… ketuk unicorn-nya, dia akan berlari lagi di atas pelangi!</p>
+  </header>
+
+  <!-- ====== pembuka ====== -->
+  <section class="card reveal">
+    <h3 class="sec-title">Halo, <span class="hl">teman-teman!</span></h3>
+    <svg class="divider" viewBox="0 0 200 60" aria-hidden="true">
+      <path class="band" style="stroke:#ff8fab" d="M14 54 A86 86 0 0 1 186 54"/>
+      <path class="band" style="stroke:#ffd93d" d="M34 54 A66 66 0 0 1 166 54"/>
+      <path class="band" style="stroke:#6fcdf2" d="M54 54 A46 46 0 0 1 146 54"/>
+      <path class="band" style="stroke:#a78bfa" d="M74 54 A26 26 0 0 1 126 54"/>
+    </svg>
+    <p class="sec-sub" style="margin-top:16px">
+      Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i beserta putra-putri
+      untuk merayakan ulang tahun <strong>Naira</strong> yang ke-6. Akan ada kue pelangi,
+      balon warna-warni, dan petualangan seru bersama unicorn kesayangan Naira.
+      Kehadiran teman-teman adalah hadiah terindah!
+    </p>
+  </section>
+
+  <!-- ====== countdown ====== -->
+  <section class="card reveal">
+    <h3 class="sec-title">Menghitung hari <span class="hl">pesta</span></h3>
+    <p class="sec-sub">Sampai jumpa di bawah pelangi dalam…</p>
+    <div class="count" id="countdown" aria-live="off">
+      <div class="cell"><span class="num" id="cdD">–</span><div class="lab">Hari</div></div>
+      <div class="cell"><span class="num" id="cdH">–</span><div class="lab">Jam</div></div>
+      <div class="cell"><span class="num" id="cdM">–</span><div class="lab">Menit</div></div>
+      <div class="cell"><span class="num" id="cdS">–</span><div class="lab">Detik</div></div>
+    </div>
+  </section>
+
+  <!-- ====== waktu & tempat ====== -->
+  <section class="card reveal">
+    <h3 class="sec-title">Waktu &amp; <span class="hl">tempat</span></h3>
+    <div class="big-date">
+      <div class="dow">Minggu</div>
+      <div class="dnum">28</div>
+      <div class="my">Februari<br/>2027</div>
+    </div>
+    <div class="detail-rows">
+      <div class="detail-row">
+        <span class="ic" style="background:#ffe3ef">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </span>
+        <div><b>Pukul 15.00 – 17.30 WIB</b><span>Datang lebih awal ya, ada sesi foto bersama unicorn!</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="ic" style="background:#e6f4ff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3d9bd6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        </span>
+        <div><b>Rumah Naira</b><span>Jl. Pelangi No. 5, Serang</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="ic" style="background:#f0e9ff">
+          <svg viewBox="0 0 24 24" fill="#a78bfa"><use href="#starArt"/></svg>
+        </span>
+        <div><b>Dress code: warna pastel</b><span>Pakai warna favoritmu — pink, ungu, atau biru langit!</span></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-pink" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Pelangi+No.5+Serang" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        Lihat Peta
+      </a>
+      <button class="btn btn-lav" id="icsBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Simpan Tanggal
+      </button>
+    </div>
+  </section>
+
+  <!-- ====== keseruan ====== -->
+  <section class="card reveal">
+    <h3 class="sec-title">Akan ada <span class="hl">keseruan</span></h3>
+    <p class="sec-sub">Empat hal seru yang sudah disiapkan untuk teman-teman Naira.</p>
+    <div class="fun-grid">
+      <div class="fun reveal">
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="16" y="58" width="68" height="28" rx="7" fill="#ff9ec6"/>
+          <rect x="24" y="40" width="52" height="22" rx="6" fill="#c9b8ff"/>
+          <path d="M16 66 q8 10 17 0 q8 10 17 0 q8 10 17 0 q8 10 17 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <rect x="46" y="16" width="8" height="24" rx="3" fill="#6fcdf2"/>
+          <path d="M50 4 q7 8 0 13 q-7-5 0-13Z" fill="#ffd93d" stroke="#f0a13d" stroke-width="1.6"/>
+          <circle cx="32" cy="74" r="3.4" fill="#fff"/><circle cx="52" cy="78" r="3.4" fill="#ffd93d"/><circle cx="70" cy="73" r="3.4" fill="#7fe0b2"/>
+        </svg>
+        <b>Kue Pelangi</b><span>Tiup lilin &amp; potong kue warna-warni</span>
+      </div>
+      <div class="fun reveal d1">
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse cx="34" cy="32" rx="19" ry="24" fill="#ff8fab"/>
+          <ellipse cx="66" cy="26" rx="17" ry="22" fill="#6fcdf2"/>
+          <ellipse cx="52" cy="46" rx="16" ry="20" fill="#ffd93d"/>
+          <path d="M34 56 q-6 16 2 30 M66 48 q6 16-2 34 M52 66 q0 12-4 24" fill="none" stroke="#b49cc4" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="27" cy="24" rx="6" ry="10" fill="#fff" opacity=".55"/>
+          <ellipse cx="60" cy="19" rx="5" ry="8" fill="#fff" opacity=".55"/>
+        </svg>
+        <b>Balon &amp; Permainan</b><span>Lomba seru berhadiah untuk semua anak</span>
+      </div>
+      <div class="fun reveal d2">
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M62 44 L26 92" stroke="#a78bfa" stroke-width="7" stroke-linecap="round"/>
+          <path d="M64 6 L70.5 24 L89 24 L74 35 L79.5 53 L64 42 L48.5 53 L54 35 L39 24 L57.5 24 Z" fill="#ffd93d" stroke="#f0a13d" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="24" cy="30" r="4" fill="#ff8fab"/><circle cx="88" cy="66" r="4.6" fill="#6fcdf2"/>
+          <circle cx="78" cy="84" r="3.4" fill="#7fe0b2"/><circle cx="16" cy="58" r="3.2" fill="#c9b8ff"/>
+        </svg>
+        <b>Tongkat Ajaib</b><span>Face painting bintang &amp; pelangi</span>
+      </div>
+      <div class="fun reveal d3">
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="12" y="32" width="76" height="52" rx="12" fill="#a78bfa"/>
+          <rect x="34" y="20" width="32" height="16" rx="6" fill="#8b6fd8"/>
+          <circle cx="50" cy="58" r="17" fill="#fff"/>
+          <circle cx="50" cy="58" r="11" fill="#6fcdf2"/>
+          <circle cx="46" cy="54" r="4" fill="#dff4ff"/>
+          <circle cx="78" cy="42" r="4" fill="#ffd93d"/>
+        </svg>
+        <b>Pojok Foto</b><span>Foto bareng unicorn &amp; awan pelangi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== rsvp ====== -->
+  <section class="card reveal">
+    <h3 class="sec-title">Konfirmasi &amp; <span class="hl">ucapan</span></h3>
+    <p class="sec-sub">Beri tahu kami apakah teman-teman bisa datang, dan titipkan ucapan manis untuk Naira.</p>
+    <form class="rsvp" id="rsvpForm">
+      <div>
+        <label for="fName">Nama</label>
+        <input id="fName" name="name" type="text" placeholder="Nama teman / keluarga" autocomplete="name" required maxlength="60" />
+      </div>
+      <div>
+        <label>Konfirmasi kehadiran</label>
+        <div class="attend" id="attendGroup" role="group" aria-label="Konfirmasi kehadiran">
+          <button type="button" data-val="Hadir" data-tag="yes" aria-pressed="true">Hadir</button>
+          <button type="button" data-val="Masih ragu" data-tag="maybe" aria-pressed="false">Masih ragu</button>
+          <button type="button" data-val="Berhalangan" data-tag="no" aria-pressed="false">Berhalangan</button>
+        </div>
+      </div>
+      <div>
+        <label for="fMsg">Ucapan untuk Naira</label>
+        <textarea id="fMsg" name="message" placeholder="Selamat ulang tahun, Naira! Semoga…" required maxlength="280"></textarea>
+      </div>
+      <button class="btn btn-pink btn-submit" type="submit">Kirim Ucapan</button>
+    </form>
+    <div class="wishes" id="wishList" aria-live="polite"></div>
+  </section>
+
+  <footer class="reveal">
+    <svg class="mini-unicorn unicorn-svg" viewBox="0 0 228 168" aria-hidden="true"><use href="#unicornArt"/></svg>
+    <p class="thanks">Sampai jumpa di pesta Naira!</p>
+    <p>Terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i. Wassalamu'alaikum warahmatullahi wabarakatuh.</p>
+    <p style="margin-top:14px; font-weight:800; color:var(--ink)">Kami yang berbahagia,<br/>Keluarga Naira</p>
+    <p class="sample-note">Contoh template undangan anak tema Unicorn — data fiktif untuk katalog.</p>
+  </footer>
+</main>
+
+<button id="musicBtn" type="button" aria-label="Putar / jeda musik" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.8" fill="#fff" stroke="none"/><circle cx="16.5" cy="15" r="2.8" fill="#fff" stroke="none"/></svg>
+</button>
+<div id="ytHolder" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SPARK_COLORS = ["#ff8fab","#ffb37e","#ffd93d","#7fe0b2","#6fcdf2","#a78bfa"];
+
+  /* ---------- nama tamu dari ?to= ---------- */
+  try{
+    var to = new URLSearchParams(window.location.search).get("to");
+    if(to && to.trim()){
+      document.getElementById("guestName").textContent = to.trim().slice(0,80);
+      var f = document.getElementById("fName");
+      if(f) f.value = to.trim().slice(0,60);
+    }
+  }catch(e){}
+
+  /* ---------- langit: awan + bintang ---------- */
+  var sky = document.getElementById("sky");
+  function makeSky(){
+    var i, el;
+    for(i=0;i<7;i++){
+      el = document.createElement("div");
+      el.className = "cloud";
+      var w = 90 + Math.random()*150;
+      el.style.width = w + "px";
+      el.style.top = (Math.random()*72) + "vh";
+      el.style.animationDuration = (46 + Math.random()*44) + "s";
+      el.style.animationDelay = (-Math.random()*70) + "s";
+      el.style.opacity = (0.45 + Math.random()*0.4).toFixed(2);
+      el.innerHTML = '<svg viewBox="0 0 124 76"><use href="#cloudArt"/></svg>';
+      sky.appendChild(el);
+    }
+    for(i=0;i<22;i++){
+      el = document.createElement("div");
+      el.className = "tw";
+      var s = 9 + Math.random()*13;
+      el.style.width = s + "px"; el.style.height = s + "px";
+      el.style.left = (Math.random()*96) + "vw";
+      el.style.top = (Math.random()*92) + "vh";
+      el.style.animationDelay = (-Math.random()*2.6) + "s";
+      el.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><use href="#starArt" fill="' +
+        SPARK_COLORS[i % SPARK_COLORS.length] + '"/></svg>';
+      sky.appendChild(el);
+    }
+  }
+  if(!reduced) makeSky();
+
+  /* ---------- sparkle bintang ---------- */
+  function sparkle(x, y, count, spread){
+    if(reduced) return;
+    for(var i=0;i<count;i++){
+      (function(){
+        var s = document.createElement("div");
+        s.className = "spark";
+        var size = 10 + Math.random()*16;
+        s.style.width = size + "px"; s.style.height = size + "px";
+        s.style.left = (x - size/2) + "px"; s.style.top = (y - size/2) + "px";
+        s.innerHTML = '<svg viewBox="0 0 24 24"><use href="#starArt" fill="' +
+          SPARK_COLORS[Math.floor(Math.random()*SPARK_COLORS.length)] + '"/></svg>';
+        document.body.appendChild(s);
+        var ang = Math.random()*Math.PI*2;
+        var dist = (spread||70) * (0.35 + Math.random()*0.85);
+        var dx = Math.cos(ang)*dist, dy = Math.sin(ang)*dist - 26;
+        var rot = (Math.random()*260 - 130);
+        var anim = s.animate([
+          {transform:"translate(0,0) scale(.4) rotate(0deg)", opacity:1},
+          {transform:"translate("+dx+"px,"+dy+"px) scale(1.15) rotate("+rot+"deg)", opacity:0}
+        ], {duration:750 + Math.random()*550, easing:"cubic-bezier(.2,.8,.3,1)"});
+        anim.onfinish = function(){ s.remove(); };
+      })();
+    }
+  }
+  document.addEventListener("pointerdown", function(e){
+    sparkle(e.clientX, e.clientY, 9, 78);
+  }, {passive:true});
+  var lastScrollSpark = 0;
+  window.addEventListener("scroll", function(){
+    var now = Date.now();
+    if(now - lastScrollSpark < 240 || !document.body.classList.contains("opened")) return;
+    lastScrollSpark = now;
+    sparkle(30 + Math.random()*(window.innerWidth-60), window.innerHeight*(0.25+Math.random()*0.6), 3, 46);
+  }, {passive:true});
+
+  /* ---------- unicorn berlari di atas pelangi ---------- */
+  var scene = document.getElementById("scene");
+  var runner = document.getElementById("unicornRunner");
+  var running = false;
+  function placeUnicorn(t){
+    var W = scene.clientWidth, H = scene.clientHeight;
+    var uw = runner.clientWidth, uh = runner.clientHeight;
+    /* kurva bezier mengikuti lengkung pelangi: kiri bawah -> puncak -> kanan */
+    var p0 = {x: W*0.02, y: H*0.60}, p1 = {x: W*0.46, y: -H*0.34}, p2 = {x: W*0.72, y: H*0.34};
+    var mt = 1-t;
+    var x = mt*mt*p0.x + 2*mt*t*p1.x + t*t*p2.x;
+    var y = mt*mt*p0.y + 2*mt*t*p1.y + t*t*p2.y;
+    var dx = 2*mt*(p1.x-p0.x) + 2*t*(p2.x-p1.x);
+    var dy = 2*mt*(p1.y-p0.y) + 2*t*(p2.y-p1.y);
+    var ang = Math.atan2(dy, dx) * 180/Math.PI;
+    ang = Math.max(-26, Math.min(24, ang*0.55));
+    runner.style.transform = "translate(" + (x - uw*0.18) + "px," + (y - uh*0.72) + "px) rotate(" + ang + "deg)";
+    return {x:x, y:y};
+  }
+  function runUnicorn(){
+    if(running) return;
+    if(reduced){ placeUnicorn(1); runner.classList.add("idle"); return; }
+    running = true;
+    runner.classList.remove("idle");
+    runner.classList.add("running");
+    var start = null, dur = 2500, lastTrail = 0;
+    function frame(ts){
+      if(!start) start = ts;
+      var t = Math.min(1, (ts-start)/dur);
+      var eased = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+      var pos = placeUnicorn(eased);
+      if(ts - lastTrail > 85){
+        lastTrail = ts;
+        var r = scene.getBoundingClientRect();
+        sparkle(r.left + pos.x - runner.clientWidth*0.1, r.top + pos.y + runner.clientHeight*0.1, 3, 40);
+      }
+      if(t < 1){ requestAnimationFrame(frame); }
+      else{
+        running = false;
+        runner.classList.remove("running");
+        runner.classList.add("idle");
+        var r2 = scene.getBoundingClientRect();
+        sparkle(r2.left + scene.clientWidth*0.86, r2.top + scene.clientHeight*0.42, 16, 95);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  placeUnicorn(0);
+  window.addEventListener("resize", function(){ if(!running) placeUnicorn(document.body.classList.contains("opened") ? 1 : 0); });
+  runner.addEventListener("click", function(){ runUnicorn(); });
+
+  /* ---------- musik (YouTube tersembunyi) ---------- */
+  var musicBtn = document.getElementById("musicBtn");
+  var ytHolder = document.getElementById("ytHolder");
+  var musicOn = false, ytReady = false;
+  function ytCommand(fn){
+    var f = ytHolder.querySelector("iframe");
+    if(f && f.contentWindow){
+      f.contentWindow.postMessage(JSON.stringify({event:"command", func:fn, args:[]}), "*");
+    }
+  }
+  function startMusic(){
+    if(!ytReady){
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube.com/embed/a4bzsaFXMR0?autoplay=1&loop=1&playlist=a4bzsaFXMR0&controls=0&enablejsapi=1&playsinline=1";
+      iframe.allow = "autoplay; encrypted-media";
+      iframe.title = "Musik latar";
+      iframe.width = "1"; iframe.height = "1";
+      ytHolder.appendChild(iframe);
+      ytReady = true;
+    } else {
+      ytCommand("playVideo");
+    }
+    musicOn = true;
+    musicBtn.classList.add("playing");
+    musicBtn.setAttribute("aria-pressed","true");
+  }
+  function stopMusic(){
+    ytCommand("pauseVideo");
+    musicOn = false;
+    musicBtn.classList.remove("playing");
+    musicBtn.setAttribute("aria-pressed","false");
+  }
+  musicBtn.addEventListener("click", function(){
+    if(musicOn) stopMusic(); else startMusic();
+  });
+
+  /* ---------- buka undangan ---------- */
+  var cover = document.getElementById("cover");
+  document.getElementById("openBtn").addEventListener("click", function(e){
+    sparkle(e.clientX, e.clientY, 22, 130);
+    cover.classList.add("gone");
+    document.body.classList.remove("locked");
+    document.body.classList.add("opened");
+    if(window.__startReveal) window.__startReveal();
+    startMusic();
+    setTimeout(runUnicorn, reduced ? 60 : 420);
+    setTimeout(function(){ cover.style.display = "none"; }, 1000);
+  });
+
+  /* ---------- reveal memantul ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:0.01, rootMargin:"0px 0px 160px 0px"}) : null;
+  window.__startReveal = function(){
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+      if(io && !reduced) io.observe(el); else el.classList.add("in");
+    });
+  };
+
+  /* ---------- countdown ---------- */
+  var target = new Date("2027-02-28T15:00:00+07:00").getTime();
+  var cells = {d:document.getElementById("cdD"), h:document.getElementById("cdH"),
+               m:document.getElementById("cdM"), s:document.getElementById("cdS")};
+  function setNum(el, val){
+    var str = String(val).padStart(2,"0");
+    if(el.textContent !== str){
+      el.textContent = str;
+      if(!reduced){ el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+    }
+  }
+  function tick(){
+    var diff = Math.max(0, target - Date.now());
+    setNum(cells.d, Math.floor(diff/86400000));
+    setNum(cells.h, Math.floor(diff/3600000)%24);
+    setNum(cells.m, Math.floor(diff/60000)%60);
+    setNum(cells.s, Math.floor(diff/1000)%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- simpan tanggal (.ics) ---------- */
+  document.getElementById("icsBtn").addEventListener("click", function(){
+    var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Undangan Naira//ID","BEGIN:VEVENT",
+      "UID:ultah-naira-6@undangan","DTSTAMP:20261220T120000Z",
+      "DTSTART:20270228T080000Z","DTEND:20270228T103000Z",
+      "SUMMARY:Ulang Tahun Naira ke-6",
+      "LOCATION:Rumah Naira\\, Jl. Pelangi No. 5\\, Serang",
+      "DESCRIPTION:Pesta unicorn & pelangi. Dress code warna pastel.",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+    a.download = "ulang-tahun-naira.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+
+  /* ---------- RSVP & ucapan ---------- */
+  var attendVal = "Hadir", attendTag = "yes";
+  var attendGroup = document.getElementById("attendGroup");
+  attendGroup.addEventListener("click", function(e){
+    var btn = e.target.closest("button"); if(!btn) return;
+    attendGroup.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    attendVal = btn.dataset.val; attendTag = btn.dataset.tag;
+    var r = btn.getBoundingClientRect();
+    sparkle(r.left + r.width/2, r.top + r.height/2, 7, 52);
+  });
+  var wishList = document.getElementById("wishList");
+  function addWish(name, tag, label, msg, prepend){
+    var div = document.createElement("div");
+    div.className = "wish";
+    var who = document.createElement("div"); who.className = "who";
+    var b = document.createElement("b"); b.textContent = name;
+    var t = document.createElement("span"); t.className = "tag " + tag; t.textContent = label;
+    who.appendChild(b); who.appendChild(t);
+    var p = document.createElement("p"); p.textContent = msg;
+    div.appendChild(who); div.appendChild(p);
+    if(prepend && wishList.firstChild) wishList.insertBefore(div, wishList.firstChild);
+    else wishList.appendChild(div);
+  }
+  addWish("Keluarga Zahra", "yes", "Hadir", "Selamat ulang tahun Naira! Zahra sudah tidak sabar pakai gaun pink dan foto bareng unicorn.");
+  addWish("Om Budi & Tante Sari", "yes", "Hadir", "Barakallah fii umrik, Naira. Semoga sehat, ceria, dan makin pintar. Sampai jumpa di pesta!");
+  addWish("Keluarga Raka", "maybe", "Masih ragu", "Selamat ya Naira! Kami usahakan datang, semoga acaranya lancar dan meriah.");
+  document.getElementById("rsvpForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var msg = document.getElementById("fMsg").value.trim();
+    if(!name || !msg) return;
+    addWish(name, attendTag, attendVal, msg, true);
+    wishList.scrollTop = 0;
+    document.getElementById("fMsg").value = "";
+    var r = wishList.getBoundingClientRect();
+    sparkle(r.left + r.width/2, Math.max(60, r.top + 40), 18, 110);
+  });
+})();
+</script>
+</body>
+</html>

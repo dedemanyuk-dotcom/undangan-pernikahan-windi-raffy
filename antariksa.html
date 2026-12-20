@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Misi Ulang Tahun Galang ke-8 — Undangan Antariksa</title>
+<meta name="description" content="Contoh undangan digital ulang tahun anak tema antariksa: roket meluncur, bintang berkelip, planet berputar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b2e; --bg2:#0d1442; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --ink:#f4f6ff; --muted:#b9c2ec; --yellow:#ffd166; --coral:#ff6b6b; --orange:#ff9f45;
+  --teal:#4ecdc4; --purple:#a78bfa; --pink:#ff8fab;
+  --radius:22px; --shadow:0 18px 44px rgba(2,4,24,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{
+  font-family:"Nunito",system-ui,sans-serif;color:var(--ink);line-height:1.65;overflow-x:hidden;
+  background:
+    radial-gradient(900px 520px at 85% -5%,rgba(167,139,250,.28),transparent 60%),
+    radial-gradient(800px 520px at -10% 30%,rgba(78,205,196,.16),transparent 60%),
+    radial-gradient(700px 600px at 110% 75%,rgba(255,107,107,.14),transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 45%,#0a1038 100%);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+body.locked{overflow:hidden}
+h1,h2,h3,.display{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.12}
+button,input,textarea,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+img,svg{display:block;max-width:100%}
+a{color:var(--teal)}
+
+/* ---------- starfield ---------- */
+#stars{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:clip;contain:strict}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+.shooting{position:absolute;width:110px;height:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,#fff,transparent);transform:rotate(-32deg);
+  animation:shoot 1.15s ease-out forwards;filter:drop-shadow(0 0 6px #fff)}
+@keyframes shoot{0%{opacity:0;translate:0 0}12%{opacity:1}100%{opacity:0;translate:-320px 200px}}
+
+/* ---------- cover ---------- */
+#cover{position:fixed;inset:0;z-index:50;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px 22px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:
+    radial-gradient(700px 420px at 50% -10%,rgba(167,139,250,.35),transparent 65%),
+    linear-gradient(180deg,#05082a 0%,#0d1442 62%,#1a1f5e 100%);
+  transition:opacity .8s ease,visibility .8s}
+#cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+.cover-kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--teal)}
+#cover h1{font-size:clamp(2.5rem,11vw,4.4rem);font-weight:800;margin:10px 0 2px}
+#cover h1 .num{color:var(--yellow);text-shadow:0 0 26px rgba(255,209,102,.55)}
+.cover-sub{color:var(--muted);font-weight:700;font-size:1.02rem}
+.rocket-wrap{position:relative;width:min(210px,52vw);margin:18px auto 6px;animation:hoverFloat 3.4s ease-in-out infinite}
+@keyframes hoverFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+#cover.launching .rocket-wrap{animation:launch 1.25s cubic-bezier(.55,-0.1,.8,.4) forwards}
+@keyframes launch{0%{transform:translateY(0)}18%{transform:translateY(10px) scale(.98)}100%{transform:translateY(-115dvh) scale(.82)}}
+.flame{transform-origin:100px 168px;animation:flicker .16s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scaleY(.82) scaleX(.94);opacity:.85}to{transform:scaleY(1.14) scaleX(1.05);opacity:1}}
+.smoke{position:absolute;left:50%;bottom:-14px;width:150px;height:44px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(255,255,255,.5),transparent);filter:blur(6px);border-radius:50%;
+  animation:smokePulse 1.6s ease-in-out infinite}
+@keyframes smokePulse{0%,100%{opacity:.45;scale:.9}50%{opacity:.85;scale:1.12}}
+.guest{margin-top:16px;color:var(--muted);font-size:.92rem}
+.guest b{display:block;color:var(--ink);font-size:1.25rem;font-family:"Baloo 2",sans-serif;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 30px;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.05rem;color:#231203;text-decoration:none;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));box-shadow:0 12px 30px rgba(255,159,69,.42);
+  transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(255,159,69,.55)}
+.btn:active{transform:translateY(0) scale(.98)}
+#openBtn{margin-top:20px;animation:btnGlow 2.2s ease-in-out infinite}
+@keyframes btnGlow{0%,100%{box-shadow:0 12px 30px rgba(255,159,69,.42)}50%{box-shadow:0 12px 42px rgba(255,209,102,.75)}}
+.cover-planet{position:absolute;left:-70px;bottom:-90px;width:230px;opacity:.9;animation:spinSlow 70s linear infinite}
+.cover-planet2{position:absolute;right:-46px;top:7%;width:118px;opacity:.95;animation:floaty 6s ease-in-out infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 90px}
+section{padding:64px 0 8px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--teal)}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal))}
+.eyebrow::after{background:linear-gradient(90deg,var(--teal),transparent)}
+h2{font-size:clamp(1.9rem,7vw,2.7rem);font-weight:800;margin:12px 0 10px}
+.lead{color:var(--muted);max-width:34rem;margin:0 auto;font-weight:600}
+.reveal.in{animation:riseIn .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{padding-top:72px;position:relative;overflow:clip;margin:0 -20px;padding-left:20px;padding-right:20px}
+.hero-astro{width:min(250px,62vw);margin:6px auto 0;animation:astroFloat 5s ease-in-out infinite}
+@keyframes astroFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-20px) rotate(2.5deg)}}
+.hero h2{font-size:clamp(2.4rem,10vw,3.8rem)}
+.hero h2 .num{color:var(--yellow);text-shadow:0 0 26px rgba(255,209,102,.5)}
+.planet-deco{position:absolute;pointer-events:none;will-change:transform}
+.pd1{width:104px;left:-34px;top:120px;animation:floaty 7s ease-in-out infinite}
+.pd2{width:76px;right:-18px;top:330px;animation:floaty 5.6s ease-in-out infinite reverse}
+.pd3{width:150px;right:-58px;top:56px;opacity:.95}
+.orbit-ring{transform-origin:100px 100px;animation:spinSlow 26s linear infinite}
+
+/* countdown */
+.count-card{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 18px 22px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.mission-label{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",sans-serif;
+  font-weight:800;letter-spacing:.22em;font-size:.82rem;color:var(--yellow)}
+.blink{width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral);animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.15}}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.count-box{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+  border:1px solid var(--line);border-radius:16px;padding:14px 4px 10px}
+.count-box b{display:block;font-family:"Baloo 2",sans-serif;font-size:clamp(1.7rem,8vw,2.5rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.count-box span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.count-note{margin-top:14px;color:var(--muted);font-weight:700;font-size:.92rem}
+
+/* detail cards */
+.cards{display:grid;gap:14px;margin-top:32px;text-align:left}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:1.25rem;margin-bottom:4px}
+.card p{color:var(--muted);font-weight:600}
+.card .big{color:var(--ink);font-family:"Baloo 2",sans-serif;font-size:1.35rem;line-height:1.25}
+.btn.small{padding:11px 22px;font-size:.98rem;margin-top:16px}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#2bb3a3);color:#04231f;box-shadow:0 12px 28px rgba(78,205,196,.35)}
+
+/* timeline */
+.timeline{margin:34px auto 0;max-width:480px;text-align:left;position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:repeating-linear-gradient(180deg,var(--purple) 0 8px,transparent 8px 16px);opacity:.7}
+.t-item{position:relative;padding:0 0 26px}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{content:"";position:absolute;left:-31px;top:4px;width:17px;height:17px;border-radius:50%;
+  background:var(--yellow);border:4px solid var(--bg2);box-shadow:0 0 0 2px var(--yellow),0 0 16px rgba(255,209,102,.7)}
+.t-item time{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--yellow);letter-spacing:.06em}
+.t-item h3{font-size:1.18rem;margin:1px 0 2px}
+.t-item p{color:var(--muted);font-weight:600;font-size:.96rem}
+
+/* planets interactive */
+.planet-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:30px}
+.planet-btn{background:none;border:0;padding:6px;border-radius:20px;transition:transform .25s ease}
+.planet-btn svg{width:clamp(74px,20vw,104px);height:auto}
+.planet-btn span{display:block;margin-top:4px;font-family:"Baloo 2",sans-serif;font-weight:700;color:var(--muted);font-size:.9rem}
+.planet-btn:hover{transform:translateY(-6px)}
+.planet-btn.active span{color:var(--yellow)}
+.planet-btn.bounce{animation:bounce .7s cubic-bezier(.28,1.6,.4,1)}
+@keyframes bounce{0%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-4deg)}65%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.fact{margin:20px auto 0;max-width:30rem;background:var(--card);border:1px dashed rgba(255,209,102,.5);
+  border-radius:18px;padding:18px 22px;font-weight:700;color:var(--ink);min-height:84px;display:grid;place-items:center}
+
+/* rsvp */
+form{margin:30px auto 0;max-width:480px;text-align:left;display:grid;gap:16px}
+label{font-weight:800;font-size:.92rem;display:block;margin-bottom:7px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.07);
+  color:var(--ink);padding:13px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(78,205,196,.25)}
+::placeholder{color:#8b96c9}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{flex:1;min-width:130px}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border-radius:999px;
+  border:1.5px solid var(--line);font-weight:800;color:var(--muted);cursor:pointer;transition:all .2s;text-align:center}
+.pill input:checked+span{background:linear-gradient(135deg,var(--teal),#2bb3a3);color:#04231f;border-color:transparent;
+  box-shadow:0 10px 24px rgba(78,205,196,.35)}
+.pill input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+form .btn{justify-content:center;width:100%}
+.wishes{margin:28px auto 0;max-width:480px;display:grid;gap:12px;text-align:left}
+.wish{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.wish b{font-family:"Baloo 2",sans-serif}
+.wish .tag{display:inline-block;margin-left:8px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 10px;border-radius:999px;background:rgba(78,205,196,.18);color:var(--teal);vertical-align:2px}
+.wish .tag.no{background:rgba(255,107,107,.16);color:var(--pink)}
+.wish p{color:var(--muted);font-weight:600;margin-top:2px}
+.thanks{display:none;margin:22px auto 0;max-width:480px;background:rgba(78,205,196,.14);border:1px solid rgba(78,205,196,.45);
+  border-radius:18px;padding:18px 22px;font-weight:800}
+.thanks.show{display:block;animation:pop .5s cubic-bezier(.28,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+
+/* footer */
+footer{position:relative;z-index:1;text-align:center;padding:70px 22px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wave-astro{width:150px;margin:0 auto 8px;animation:astroFloat 5.5s ease-in-out infinite}
+.arm-wave{transform-origin:138px 84px;animation:wave 1.8s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+footer h2{font-size:clamp(1.7rem,6.5vw,2.3rem)}
+footer p{color:var(--muted);font-weight:600;max-width:30rem;margin:0 auto}
+.sign{margin-top:20px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.15rem;color:var(--yellow)}
+.sample-note{margin-top:34px;font-size:.8rem;color:#7c87bd;font-weight:700}
+
+/* music */
+#musicBtn{position:fixed;right:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(13,20,66,.85);backdrop-filter:blur(8px);display:none;place-items:center;box-shadow:var(--shadow)}
+#musicBtn.show{display:grid}
+#musicBtn svg{width:26px;height:26px}
+#musicBtn.playing svg{animation:spinSlow 4s linear infinite}
+#ytWrap{position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-10px;bottom:-10px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  #cover.launching .rocket-wrap{animation:none;opacity:0}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="stars" aria-hidden="true"></div>
+
+<!-- ============ COVER ============ -->
+<div id="cover" role="dialog" aria-label="Sampul undangan">
+  <svg class="cover-planet" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="cpG" cx="35%" cy="32%"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="55%" stop-color="#7c5cd6"/><stop offset="100%" stop-color="#4c2f9e"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="72" fill="url(#cpG)"/>
+    <path d="M34 84q40-16 84-6t48 22q-44 14-88 8t-44-24Z" fill="#ffffff" opacity=".16"/>
+    <circle cx="76" cy="128" r="13" fill="#000" opacity=".14"/><circle cx="126" cy="66" r="9" fill="#000" opacity=".14"/>
+    <circle cx="112" cy="142" r="7" fill="#000" opacity=".12"/>
+  </svg>
+  <svg class="cover-planet2" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="cp2G" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffb3ab"/><stop offset="55%" stop-color="#ff6b6b"/><stop offset="100%" stop-color="#c93a4a"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="62" fill="url(#cp2G)"/>
+    <ellipse cx="100" cy="100" rx="94" ry="24" fill="none" stroke="#ffd166" stroke-width="9" opacity=".9" transform="rotate(-16 100 100)"/>
+    <circle cx="82" cy="84" r="10" fill="#000" opacity=".13"/><circle cx="122" cy="122" r="8" fill="#000" opacity=".13"/>
+  </svg>
+
+  <p class="cover-kicker">Misi Ulang Tahun</p>
+  <h1>Galang <span class="num">8</span></h1>
+  <p class="cover-sub">Siap meluncur ke luar angkasa?</p>
+
+  <div class="rocket-wrap" id="rocketWrap" aria-hidden="true">
+    <svg viewBox="0 0 200 240">
+      <defs>
+        <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#dbe4ff"/><stop offset="38%" stop-color="#ffffff"/><stop offset="100%" stop-color="#aebcf0"/>
+        </linearGradient>
+        <radialGradient id="winG" cx="38%" cy="32%"><stop offset="0%" stop-color="#bff3ee"/><stop offset="60%" stop-color="#4ecdc4"/><stop offset="100%" stop-color="#1d8f96"/></radialGradient>
+        <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff3b0"/><stop offset="45%" stop-color="#ffb703"/><stop offset="100%" stop-color="#fb5607"/>
+        </linearGradient>
+      </defs>
+      <g class="flame">
+        <path d="M100 232c-16-20-20-38-14-58h28c6 20 2 38-14 58Z" fill="url(#flameG)"/>
+        <path d="M100 214c-8-11-10-22-7-34h14c3 12 1 23-7 34Z" fill="#fff8d6"/>
+      </g>
+      <path d="M62 150c-20 8-32 30-34 54 14-4 30-8 40-16Z" fill="#ff6b6b"/>
+      <path d="M138 150c20 8 32 30 34 54-14-4-30-8-40-16Z" fill="#ff6b6b"/>
+      <path d="M62 150c-20 8-32 30-34 54 8-2 16-5 23-8-4-18 0-34 11-46Z" fill="#e04a5a"/>
+      <path d="M138 150c20 8 32 30 34 54-8-2-16-5-23-8 4-18 0-34-11-46Z" fill="#e04a5a"/>
+      <path d="M100 6c26 24 40 58 40 98 0 30-6 56-14 74H74c-8-18-14-44-14-74 0-40 14-74 40-98Z" fill="url(#bodyG)"/>
+      <path d="M100 6c13 12 23 27 30 45H70c7-18 17-33 30-45Z" fill="#ff6b6b"/>
+      <path d="M100 6c13 12 23 27 30 45h-16c-3-17-8-32-14-45Z" fill="#e04a5a" opacity=".65"/>
+      <rect x="66" y="150" width="68" height="12" rx="6" fill="#ffd166"/>
+      <rect x="74" y="170" width="52" height="12" rx="6" fill="#4ecdc4"/>
+      <circle cx="100" cy="104" r="27" fill="#2b3a8f"/>
+      <circle cx="100" cy="104" r="21" fill="url(#winG)"/>
+      <circle cx="100" cy="108" r="12" fill="#ffd9b3"/>
+      <path d="M88 104a12 12 0 0 1 24 0Z" fill="#5b3a29"/>
+      <circle cx="96" cy="108" r="1.8" fill="#26304d"/><circle cx="104" cy="108" r="1.8" fill="#26304d"/>
+      <path d="M95 114q5 4 10 0" stroke="#26304d" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="92" cy="112" r="2.6" fill="#ff9db0" opacity=".8"/><circle cx="108" cy="112" r="2.6" fill="#ff9db0" opacity=".8"/>
+      <ellipse cx="91" cy="94" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-24 91 94)"/>
+      <circle cx="100" cy="140" r="4" fill="#a78bfa"/><circle cx="82" cy="140" r="3" fill="#ff8fab"/><circle cx="118" cy="140" r="3" fill="#4ecdc4"/>
+    </svg>
+    <div class="smoke"></div>
+  </div>
+
+  <p class="guest">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guestName">Tamu Undangan</b></p>
+  <button class="btn" id="openBtn" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c3 2.6 4.6 6.2 4.6 10.2 0 2.8-.6 5.2-1.5 6.8H8.9C8 17.4 7.4 15 7.4 12.2 7.4 8.2 9 4.6 12 2Z" fill="#7a3b00"/><circle cx="12" cy="10.5" r="2.4" fill="#ffd166"/><path d="M7.6 14.5 4.5 19l3.4-1M16.4 14.5l3.1 4.5-3.4-1M10.2 20.4c.5 1 1.1 1.7 1.8 2.4.7-.7 1.3-1.4 1.8-2.4Z" fill="#7a3b00"/></svg>
+    Buka Undangan
+  </button>
+</div>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <svg class="planet-deco pd3" data-parallax="0.12" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="hpG" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffe29a"/><stop offset="55%" stop-color="#ffb703"/><stop offset="100%" stop-color="#e07b1f"/></radialGradient></defs>
+      <g class="orbit-ring"><ellipse cx="100" cy="100" rx="92" ry="30" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" transform="rotate(-18 100 100)"/><circle cx="178" cy="72" r="8" fill="#4ecdc4"/></g>
+      <circle cx="100" cy="100" r="56" fill="url(#hpG)"/>
+      <path d="M48 88q34-14 68-6t36 18q-36 12-70 6t-34-18Z" fill="#fff" opacity=".28"/>
+      <path d="M56 122q30-10 58-4t30 14q-32 10-60 4t-28-14Z" fill="#c75b12" opacity=".3"/>
+      <circle cx="84" cy="82" r="6" fill="#26304d"/><circle cx="116" cy="82" r="6" fill="#26304d"/>
+      <path d="M88 100q12 10 24 0" stroke="#26304d" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="72" cy="97" r="7" fill="#ff8fab" opacity=".75"/><circle cx="128" cy="97" r="7" fill="#ff8fab" opacity=".75"/>
+    </svg>
+    <svg class="planet-deco pd1" data-parallax="0.2" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="tpG" cx="35%" cy="30%"><stop offset="0%" stop-color="#a7f3ea"/><stop offset="55%" stop-color="#2bb3a3"/><stop offset="100%" stop-color="#14665f"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="66" fill="url(#tpG)"/>
+      <ellipse cx="100" cy="100" rx="94" ry="22" fill="none" stroke="#ffd166" stroke-width="8" transform="rotate(-14 100 100)"/>
+      <circle cx="80" cy="82" r="11" fill="#fff" opacity=".2"/><circle cx="124" cy="124" r="9" fill="#000" opacity=".14"/>
+    </svg>
+    <svg class="planet-deco pd2" data-parallax="0.28" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="ppG" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffc2d4"/><stop offset="55%" stop-color="#ff8fab"/><stop offset="100%" stop-color="#d14d72"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="64" fill="url(#ppG)"/>
+      <path d="M100 128c-22-16-30-26-30-37 0-9 7-15 15-15 6 0 12 3 15 8 3-5 9-8 15-8 8 0 15 6 15 15 0 11-8 21-30 37Z" fill="#fff" opacity=".85"/>
+    </svg>
+
+    <p class="eyebrow reveal">Panggilan untuk semua astronaut cilik</p>
+    <h2 class="reveal">Galang Naik Level<br>ke Usia <span class="num">8 Tahun!</span></h2>
+
+    <svg class="hero-astro reveal" viewBox="0 0 220 240" role="img" aria-label="Astronaut cilik melayang sambil melambai">
+      <defs>
+        <linearGradient id="suitG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c3cdf5"/></linearGradient>
+        <radialGradient id="helmG" cx="36%" cy="28%"><stop offset="0%" stop-color="#dff7ff"/><stop offset="55%" stop-color="#8fd8f2"/><stop offset="100%" stop-color="#4a7fd6"/></radialGradient>
+      </defs>
+      <rect x="146" y="86" width="34" height="66" rx="14" fill="#ff6b6b"/>
+      <rect x="154" y="96" width="18" height="26" rx="6" fill="#ffd166"/>
+      <path d="M76 168c-6 22-4 40 4 56l24-4c-6-16-8-32-6-48Z" fill="url(#suitG)"/>
+      <path d="M126 166c8 20 20 34 36 42l14-20c-14-8-24-20-30-34Z" fill="url(#suitG)"/>
+      <ellipse cx="88" cy="228" rx="17" ry="9" fill="#ff9f45"/>
+      <ellipse cx="172" cy="192" rx="16" ry="9" fill="#ff9f45" transform="rotate(38 172 192)"/>
+      <path d="M66 104c-20 4-34 18-40 38l22 10c4-14 12-24 24-30Z" fill="url(#suitG)"/>
+      <circle cx="34" cy="152" r="13" fill="#ffd166"/>
+      <path d="M140 98c16-10 24-26 24-46l24 4c-2 26-14 46-34 58Z" fill="url(#suitG)"/>
+      <circle cx="190" cy="48" r="14" fill="#ffd166"/>
+      <path d="M182 36l-4-12M192 34l2-13M200 40l9-9" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+      <rect x="62" y="92" width="88" height="84" rx="34" fill="url(#suitG)"/>
+      <rect x="84" y="116" width="44" height="36" rx="10" fill="#2b3a8f"/>
+      <circle cx="96" cy="128" r="5" fill="#ff6b6b"/><circle cx="112" cy="128" r="5" fill="#4ecdc4"/>
+      <rect x="92" y="140" width="28" height="6" rx="3" fill="#ffd166"/>
+      <path d="M62 140h88" stroke="#aebcf0" stroke-width="5"/>
+      <circle cx="106" cy="56" r="50" fill="url(#helmG)"/>
+      <circle cx="106" cy="60" r="36" fill="#ffd9b3"/>
+      <path d="M70 54a36 36 0 0 1 72 0c-10-12-22-16-36-16s-26 4-36 16Z" fill="#5b3a29"/>
+      <circle cx="93" cy="62" r="4" fill="#26304d"/><circle cx="119" cy="62" r="4" fill="#26304d"/>
+      <circle cx="94.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="120.5" cy="60.5" r="1.4" fill="#fff"/>
+      <path d="M96 76q10 8 20 0" stroke="#26304d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="82" cy="73" r="6" fill="#ff9db0" opacity=".85"/><circle cx="130" cy="73" r="6" fill="#ff9db0" opacity=".85"/>
+      <ellipse cx="84" cy="30" rx="17" ry="9" fill="#fff" opacity=".6" transform="rotate(-24 84 30)"/>
+      <circle cx="106" cy="56" r="50" fill="none" stroke="#fff" stroke-width="7"/>
+      <rect x="146" y="34" width="10" height="26" rx="5" fill="#ffd166" transform="rotate(24 151 47)"/>
+      <circle cx="160" cy="30" r="6" fill="#ff6b6b"/>
+    </svg>
+
+    <p class="lead reveal">Halo! Kapten Galang mengundangmu ikut misi seru merayakan ulang tahunnya yang ke-8. Ada permainan, kue planet, dan hadiah bintang untuk semua kru yang datang. Jangan sampai ketinggalan roketnya, ya!</p>
+
+    <div class="count-card reveal">
+      <p class="mission-label"><span class="blink" aria-hidden="true"></span> T-MINUS PELUNCURAN <span class="blink" aria-hidden="true"></span></p>
+      <div class="count-grid" role="timer" aria-label="Hitung mundur menuju hari ulang tahun">
+        <div class="count-box"><b id="cdD">–</b><span>Hari</span></div>
+        <div class="count-box"><b id="cdH">–</b><span>Jam</span></div>
+        <div class="count-box"><b id="cdM">–</b><span>Menit</span></div>
+        <div class="count-box"><b id="cdS">–</b><span>Detik</span></div>
+      </div>
+      <p class="count-note" id="countNote">Minggu, 21 Februari 2027 · 10.00 WIB</p>
+    </div>
+  </section>
+
+  <!-- ============ DETAIL ============ -->
+  <section>
+    <p class="eyebrow reveal">Koordinat Misi</p>
+    <h2 class="reveal">Kapan &amp; Di Mana<br>Roketnya Mendarat?</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="icon" style="background:rgba(255,209,102,.16)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#ffd166" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="m12 17.6-1.1-2.2-2.4-.4 1.8-1.7-.4-2.4 2.1 1.1 2.1-1.1-.4 2.4 1.8 1.7-2.4.4Z" fill="#ffd166"/></svg>
+        </div>
+        <h3>Hari Peluncuran</h3>
+        <p class="big">Minggu, 21 Februari 2027</p>
+        <p>Pukul 10.00 WIB — selesai.<br>Datang 15 menit lebih awal biar tidak ketinggalan roket.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="background:rgba(78,205,196,.16)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" stroke="#4ecdc4" stroke-width="2"/><circle cx="12" cy="10" r="2.8" fill="#4ecdc4"/></svg>
+        </div>
+        <h3>Stasiun Bumi</h3>
+        <p class="big">Rumah Galang</p>
+        <p>Jl. Bintang No. 9, Serang</p>
+        <a class="btn small teal" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Bintang+No.9+Serang" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14" stroke="#04231f" stroke-width="2" stroke-linejoin="round"/></svg>
+          Buka Peta Antariksa
+        </a>
+      </article>
+      <article class="card wide reveal">
+        <div class="icon" style="background:rgba(167,139,250,.18)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4 3 8l3 3 2-1.5V20h8V9.5L18 11l3-3-5-4a4 4 0 0 1-8 0Z" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Seragam Kru</h3>
+        <p>Pakai baju warna <b style="color:var(--ink)">biru, ungu, atau silver</b> biar kompak seperti kru antariksa. Ada hadiah untuk kostum astronaut paling keren!</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ RUNDOWN ============ -->
+  <section>
+    <p class="eyebrow reveal">Jadwal Misi</p>
+    <h2 class="reveal">Rute Perjalanan Kita</h2>
+    <div class="timeline reveal">
+      <div class="t-item"><time>10.00</time><h3>Boarding &amp; Foto Kru</h3><p>Semua astronaut cilik naik roket dan foto bareng Kapten Galang.</p></div>
+      <div class="t-item"><time>10.30</time><h3>Permainan Antarplanet</h3><p>Balap roket kertas, tangkap bintang, dan tebak planet berhadiah.</p></div>
+      <div class="t-item"><time>11.15</time><h3>Tiup Lilin di Bulan</h3><p>Potong kue planet dan nyanyi bareng seisi stasiun luar angkasa.</p></div>
+      <div class="t-item"><time>11.45</time><h3>Makan &amp; Souvenir Bintang</h3><p>Isi bahan bakar perut, lalu pulang bawa goodie bag antariksa.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PLANETS ============ -->
+  <section>
+    <p class="eyebrow reveal">Sambil Menunggu</p>
+    <h2 class="reveal">Ketuk Planetnya!</h2>
+    <p class="lead reveal">Galang suka banget luar angkasa. Coba ketuk planet favoritmu, ada fakta seru di dalamnya.</p>
+    <div class="planet-row reveal" id="planetRow"></div>
+    <p class="fact reveal" id="factBox" aria-live="polite">Ketuk salah satu planet di atas untuk membuka fakta antariksa.</p>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section>
+    <p class="eyebrow reveal">Konfirmasi Kru</p>
+    <h2 class="reveal">Ikut Misi Ini?</h2>
+    <p class="lead reveal">Kasih tahu kami kamu bisa datang atau tidak, sekalian kirim ucapan buat Galang.</p>
+    <form id="rsvpForm" class="reveal">
+      <div>
+        <label for="fName">Nama kamu</label>
+        <input type="text" id="fName" placeholder="Tulis namamu di sini" autocomplete="name" required>
+      </div>
+      <div>
+        <label>Konfirmasi kehadiran</label>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="attend" value="Hadir" checked><span>Siap Meluncur!</span></label>
+          <label class="pill"><input type="radio" name="attend" value="Berhalangan"><span>Belum Bisa Ikut</span></label>
+        </div>
+      </div>
+      <div>
+        <label for="fMsg">Ucapan untuk Galang</label>
+        <textarea id="fMsg" rows="3" placeholder="Selamat ulang tahun, Kapten Galang!" required></textarea>
+      </div>
+      <button class="btn" type="submit">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8Z" stroke="#7a3b00" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        Kirim ke Stasiun Bumi
+      </button>
+    </form>
+    <p class="thanks" id="thanks" role="status"></p>
+    <div class="wishes reveal" id="wishList">
+      <article class="wish"><b>Tante Rina</b><span class="tag">Hadir</span><p>Selamat ulang tahun Kapten Galang! Sampai ketemu di stasiun bumi, ya.</p></article>
+      <article class="wish"><b>Kak Dimas</b><span class="tag">Hadir</span><p>Semoga makin pintar dan berani seperti astronaut sungguhan. Gas meluncur!</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="wave-astro" viewBox="0 0 220 220" aria-hidden="true">
+    <defs><linearGradient id="suitG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c3cdf5"/></linearGradient>
+    <radialGradient id="helmG2" cx="36%" cy="28%"><stop offset="0%" stop-color="#dff7ff"/><stop offset="55%" stop-color="#8fd8f2"/><stop offset="100%" stop-color="#4a7fd6"/></radialGradient></defs>
+    <ellipse cx="110" cy="204" rx="66" ry="12" fill="#000" opacity=".3"/>
+    <path d="M84 158c-4 18-2 32 4 44l20-3c-5-13-6-26-5-40Z" fill="url(#suitG2)"/>
+    <path d="M122 158c5 17 14 29 27 37l11-17c-11-7-19-17-24-29Z" fill="url(#suitG2)"/>
+    <ellipse cx="94" cy="205" rx="15" ry="8" fill="#ff9f45"/><ellipse cx="156" cy="198" rx="14" ry="8" fill="#ff9f45" transform="rotate(34 156 198)"/>
+    <path d="M70 102c-17 4-29 16-34 33l19 8c4-12 11-20 21-25Z" fill="url(#suitG2)"/>
+    <circle cx="42" cy="142" r="11" fill="#ffd166"/>
+    <g class="arm-wave">
+      <path d="M138 96c15-9 22-24 22-42l21 4c-2 23-12 41-30 51Z" fill="url(#suitG2)"/>
+      <circle cx="182" cy="50" r="12" fill="#ffd166"/>
+      <path d="M175 39l-3-11M184 37l2-12M191 42l8-8" stroke="#ffd166" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+    <rect x="66" y="90" width="80" height="76" rx="31" fill="url(#suitG2)"/>
+    <rect x="87" y="112" width="39" height="32" rx="9" fill="#2b3a8f"/>
+    <circle cx="98" cy="123" r="4.5" fill="#ff6b6b"/><circle cx="112" cy="123" r="4.5" fill="#4ecdc4"/>
+    <rect x="94" y="134" width="25" height="5.5" rx="2.75" fill="#ffd166"/>
+    <circle cx="106" cy="54" r="46" fill="url(#helmG2)"/>
+    <circle cx="106" cy="58" r="33" fill="#ffd9b3"/>
+    <path d="M73 52a33 33 0 0 1 66 0c-9-11-20-15-33-15s-24 4-33 15Z" fill="#5b3a29"/>
+    <circle cx="94" cy="60" r="3.6" fill="#26304d"/><circle cx="118" cy="60" r="3.6" fill="#26304d"/>
+    <path d="M97 73q9 7 18 0" stroke="#26304d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <circle cx="84" cy="70" r="5.5" fill="#ff9db0" opacity=".85"/><circle cx="128" cy="70" r="5.5" fill="#ff9db0" opacity=".85"/>
+    <ellipse cx="86" cy="30" rx="15" ry="8" fill="#fff" opacity=".6" transform="rotate(-24 86 30)"/>
+    <circle cx="106" cy="54" r="46" fill="none" stroke="#fff" stroke-width="6.5"/>
+  </svg>
+  <h2>Sampai Jumpa di Orbit!</h2>
+  <p>Kehadiranmu adalah bahan bakar paling berharga untuk misi ulang tahun Galang. Terima kasih sudah mau terbang bersama kami.</p>
+  <p class="sign">— Kapten Galang &amp; Keluarga —</p>
+  <p class="sample-note">Contoh template undangan digital tema Antariksa · nama, tanggal, dan alamat dapat diganti sesuai pesanan</p>
+</footer>
+
+<button id="musicBtn" type="button" aria-label="Matikan musik" aria-pressed="true">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#ffd166" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="#ffd166"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div id="ytWrap" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* guest name */
+  var params = new URLSearchParams(window.location.search);
+  var guest = (params.get("to") || "").trim();
+  if (guest) {
+    document.getElementById("guestName").textContent = guest.slice(0, 60);
+    document.getElementById("fName").value = guest.slice(0, 60);
+  }
+
+  /* starfield */
+  var starsBox = document.getElementById("stars");
+  var starCount = reduced ? 60 : 130;
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < starCount; i++) {
+    var s = document.createElement("span");
+    s.className = "star";
+    var size = (Math.random() * 2.2 + 1).toFixed(1);
+    s.style.width = size + "px"; s.style.height = size + "px";
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.top = (Math.random() * 100) + "%";
+    s.style.setProperty("--d", (2 + Math.random() * 3.5).toFixed(2) + "s");
+    s.style.animationDelay = (-Math.random() * 4).toFixed(2) + "s";
+    if (Math.random() < 0.18) s.style.background = "#ffd166";
+    else if (Math.random() < 0.14) s.style.background = "#a7f3ea";
+    frag.appendChild(s);
+  }
+  starsBox.appendChild(frag);
+
+  /* shooting stars */
+  function shoot() {
+    if (document.hidden) return;
+    var el = document.createElement("span");
+    el.className = "shooting";
+    el.style.left = (45 + Math.random() * 55) + "%";
+    el.style.top = (Math.random() * 38) + "%";
+    starsBox.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 1300);
+  }
+  if (!reduced) {
+    setTimeout(shoot, 1600);
+    setInterval(function(){ if (Math.random() < 0.75) shoot(); }, 4200);
+  }
+
+  /* music: hidden YouTube embed, starts on the opening tap */
+  var YT_ID = "lrUYd4hEB8w"; /* Twinkle Twinkle Little Star instrumental */
+  var ytWrap = document.getElementById("ytWrap");
+  var musicBtn = document.getElementById("musicBtn");
+  var musicOn = false;
+  function startMusic() {
+    ytWrap.innerHTML = '<iframe width="1" height="1" title="Musik latar" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/' + YT_ID + '?autoplay=1&loop=1&playlist=' + YT_ID + '&controls=0&rel=0"></iframe>';
+    musicOn = true;
+    musicBtn.classList.add("playing");
+    musicBtn.setAttribute("aria-label", "Matikan musik");
+    musicBtn.setAttribute("aria-pressed", "true");
+  }
+  function stopMusic() {
+    ytWrap.innerHTML = "";
+    musicOn = false;
+    musicBtn.classList.remove("playing");
+    musicBtn.setAttribute("aria-label", "Nyalakan musik");
+    musicBtn.setAttribute("aria-pressed", "false");
+  }
+  musicBtn.addEventListener("click", function(){ musicOn ? stopMusic() : startMusic(); });
+
+  /* open invitation: rocket launch */
+  var cover = document.getElementById("cover");
+  var opened = false;
+  document.getElementById("openBtn").addEventListener("click", function(){
+    if (opened) return;
+    opened = true;
+    startMusic();
+    musicBtn.classList.add("show");
+    cover.classList.add("launching");
+    if (!reduced) { shoot(); setTimeout(shoot, 350); }
+    setTimeout(function(){
+      cover.classList.add("gone");
+      document.body.classList.remove("locked");
+      window.scrollTo(0, 0);
+      revealInit();
+    }, reduced ? 60 : 1050);
+  });
+
+  /* reveal on scroll */
+  function revealInit() {
+    var items = document.querySelectorAll(".reveal");
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach(function(el){ el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* parallax planets */
+  if (!reduced) {
+    var layers = document.querySelectorAll("[data-parallax]");
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        layers.forEach(function(el){
+          el.style.translate = "0 " + (y * parseFloat(el.dataset.parallax)).toFixed(1) + "px";
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* countdown to 21 Feb 2027 10.00 WIB (UTC+7) */
+  var target = new Date("2027-02-21T10:00:00+07:00").getTime();
+  var dEl = document.getElementById("cdD"), hEl = document.getElementById("cdH"),
+      mEl = document.getElementById("cdM"), sEl = document.getElementById("cdS"),
+      note = document.getElementById("countNote");
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "00";
+      note.textContent = "Roket sudah meluncur — misi ulang tahun dimulai!";
+      return;
+    }
+    dEl.textContent = Math.floor(diff / 86400000);
+    hEl.textContent = pad(Math.floor(diff / 3600000) % 24);
+    mEl.textContent = pad(Math.floor(diff / 60000) % 60);
+    sEl.textContent = pad(Math.floor(diff / 1000) % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* interactive planets */
+  var planets = [
+    { name: "Bumi", fact: "Bumi adalah satu-satunya planet yang kita tahu punya kehidupan — dan rumah Kapten Galang!",
+      svg: '<circle cx="60" cy="60" r="44" fill="#2f80ed"/><path d="M28 48q14-12 30-6t10 16q-16 8-30 2T28 48ZM52 92q16-8 30 0t6 14q-18 6-32-2t-4-12Z" fill="#56cc7a"/><ellipse cx="44" cy="36" rx="14" ry="6" fill="#fff" opacity=".65"/><ellipse cx="80" cy="76" rx="16" ry="6" fill="#fff" opacity=".5"/>' },
+    { name: "Mars", fact: "Mars disebut Planet Merah karena tanahnya berkarat. Robot penjelajah NASA sedang jalan-jalan di sana!",
+      svg: '<circle cx="60" cy="60" r="44" fill="#e0633a"/><path d="M20 66q26-12 52-6t28 16q-28 12-54 6t-26-16Z" fill="#b84a28" opacity=".7"/><circle cx="44" cy="44" r="9" fill="#b84a28" opacity=".55"/><circle cx="78" cy="86" r="7" fill="#b84a28" opacity=".55"/><ellipse cx="60" cy="22" rx="16" ry="7" fill="#fff" opacity=".85"/>' },
+    { name: "Saturnus", fact: "Cincin Saturnus terbuat dari es dan batu. Lebarnya luar biasa, tapi tebalnya cuma sekitar 10 meter!",
+      svg: '<circle cx="60" cy="60" r="36" fill="#f2c879"/><path d="M28 50q20-9 42-5t24 12q-22 9-44 5t-22-12Z" fill="#d9a44e" opacity=".8"/><ellipse cx="60" cy="62" rx="56" ry="14" fill="none" stroke="#ffd166" stroke-width="7" transform="rotate(-14 60 62)"/><ellipse cx="60" cy="62" rx="56" ry="14" fill="none" stroke="#fff3d6" stroke-width="2.5" transform="rotate(-14 60 62)"/>' },
+    { name: "Bulan", fact: "Di Bulan, lompatanmu bisa 6 kali lebih tinggi daripada di Bumi. Seru banget buat main lompat tali!",
+      svg: '<circle cx="60" cy="60" r="44" fill="#dfe6f5"/><circle cx="44" cy="48" r="10" fill="#b9c4de"/><circle cx="76" cy="76" r="13" fill="#b9c4de"/><circle cx="80" cy="40" r="6" fill="#c8d2e8"/><circle cx="40" cy="84" r="6" fill="#c8d2e8"/><circle cx="52" cy="58" r="3.4" fill="#26304d"/><circle cx="70" cy="58" r="3.4" fill="#26304d"/><path d="M53 70q8 6 16 0" stroke="#26304d" stroke-width="3.4" fill="none" stroke-linecap="round"/>' }
+  ];
+  var row = document.getElementById("planetRow");
+  var factBox = document.getElementById("factBox");
+  planets.forEach(function(p, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "planet-btn";
+    b.setAttribute("aria-label", "Fakta planet " + p.name);
+    b.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true">' + p.svg + '</svg><span>' + p.name + "</span>";
+    b.addEventListener("click", function(){
+      row.querySelectorAll(".planet-btn").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      if (!reduced) { b.classList.remove("bounce"); void b.offsetWidth; b.classList.add("bounce"); }
+      factBox.textContent = p.fact;
+    });
+    row.appendChild(b);
+    if (idx === 0) { /* leave unselected until tapped */ }
+  });
+
+  /* RSVP */
+  var form = document.getElementById("rsvpForm");
+  var wishList = document.getElementById("wishList");
+  var thanks = document.getElementById("thanks");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var msg = document.getElementById("fMsg").value.trim();
+    var attend = form.querySelector('input[name="attend"]:checked').value;
+    if (!name || !msg) return;
+    var art = document.createElement("article");
+    art.className = "wish";
+    var b = document.createElement("b"); b.textContent = name;
+    var tag = document.createElement("span");
+    tag.className = "tag" + (attend === "Hadir" ? "" : " no");
+    tag.textContent = attend;
+    var p = document.createElement("p"); p.textContent = msg;
+    art.appendChild(b); art.appendChild(tag); art.appendChild(p);
+    wishList.insertBefore(art, wishList.firstChild);
+    thanks.textContent = attend === "Hadir"
+      ? "Siap, " + name + "! Kursi roketmu sudah dipesan. Sampai jumpa di misi ulang tahun Galang!"
+      : "Terima kasih, " + name + ". Ucapanmu sudah sampai ke Kapten Galang di orbit.";
+    thanks.classList.add("show");
+    form.reset();
+    form.querySelector('input[value="Hadir"]').checked = true;
+    if (!reduced) shoot();
+  });
+})();
+</script>
+</body>
+</html>

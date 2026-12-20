@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Undangan Ulang Tahun Kayla ke-7 — Pesta Bawah Laut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --deep:#063a5e;--navy:#0a4d7c;--sea:#0e7fb8;--aqua:#22b8cf;--foam:#d9f6fb;
+  --sand:#fff6e3;--coral:#ff7a6b;--coral-d:#f2543f;--sun:#ffc94d;--ink:#07304d;
+  --card:rgba(255,255,255,.94);--shadow:0 18px 40px rgba(3,40,66,.28);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(180deg,#7fe0ef 0%,#35b6dc 14%,#1593c6 32%,#0d6fa8 52%,#0a558c 72%,#063a5e 100%);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+body.locked{overflow:hidden;height:100dvh}
+h1,h2,h3,.display{font-family:'Baloo 2',cursive;line-height:1.12}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+.wrap{width:min(680px,100% - 36px);margin-inline:auto;position:relative;z-index:2}
+section{padding:64px 0 8px;position:relative}
+
+/* ---------- fixed sea life ---------- */
+#sea{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.18) 55%,rgba(255,255,255,.05));
+  border:1.5px solid rgba(255,255,255,.55);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:.9}50%{transform:translate(14px,-55vh)}100%{transform:translate(-10px,-112vh);opacity:0}}
+.swim{position:absolute;left:0;will-change:transform;animation:swimR linear infinite}
+.swim .bob{animation:bob 2.6s ease-in-out infinite}
+.swim.rev{animation-name:swimL}
+.swim.rev .bob{transform:scaleX(-1)}
+@keyframes swimR{from{transform:translateX(-18vw)}to{transform:translateX(118vw)}}
+@keyframes swimL{from{transform:translateX(118vw)}to{transform:translateX(-18vw)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.swim.rev .bob{animation:bobR 2.6s ease-in-out infinite}
+@keyframes bobR{0%,100%{transform:scaleX(-1) translateY(0) rotate(-2deg)}50%{transform:scaleX(-1) translateY(-10px) rotate(2deg)}}
+.tail{transform-origin:88% 50%;animation:tail .55s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.weed{position:absolute;bottom:-6px;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.rays{position:absolute;inset:0;background:
+  linear-gradient(102deg,transparent 42%,rgba(255,255,255,.13) 47%,transparent 53%),
+  linear-gradient(98deg,transparent 58%,rgba(255,255,255,.10) 63%,transparent 69%),
+  linear-gradient(106deg,transparent 24%,rgba(255,255,255,.09) 29%,transparent 35%);
+  animation:rays 9s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.45;transform:translateX(-14px)}to{opacity:1;transform:translateX(14px)}}
+
+/* ---------- cover ---------- */
+#cover{position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#aee9f7 0%,#6fd3ec 34%,#2fa9d4 62%,#1283ba 100%);
+  transition:transform 1.15s cubic-bezier(.7,0,.25,1)}
+#cover.gone{transform:translateY(-103%)}
+.sun{position:absolute;top:34px;right:8%;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle,#ffe9a8,#ffc94d 68%,#ffb52e);box-shadow:0 0 60px 22px rgba(255,201,77,.45);
+  animation:sunPulse 4s ease-in-out infinite}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.92;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{width:118px;height:34px;top:56px;left:-140px;animation-duration:46s}
+.cloud.c1::before{width:52px;height:52px;top:-26px;left:18px}
+.cloud.c1::after{width:38px;height:38px;top:-18px;left:58px}
+.cloud.c2{width:88px;height:26px;top:118px;left:-110px;animation-duration:62s;animation-delay:-28s;opacity:.75}
+.cloud.c2::before{width:40px;height:40px;top:-20px;left:14px}
+.cloud.c2::after{width:28px;height:28px;top:-13px;left:44px}
+@keyframes drift{to{transform:translateX(calc(100vw + 320px))}}
+.cover-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:28px 22px 150px;position:relative;z-index:3}
+.cover-kicker{font-weight:900;letter-spacing:.22em;font-size:.72rem;text-transform:uppercase;color:#0a5d8f;
+  background:rgba(255,255,255,.65);padding:7px 16px;border-radius:999px}
+.cover-inner h1{font-size:clamp(2.5rem,11vw,4.2rem);font-weight:800;color:#fff;margin-top:18px;
+  text-shadow:0 3px 0 rgba(10,93,143,.35),0 14px 34px rgba(6,58,94,.35)}
+.cover-inner h1 .accent{color:var(--sun)}
+.cover-sub{margin-top:10px;font-weight:800;color:#eafaff;font-size:1.02rem;text-shadow:0 2px 10px rgba(6,58,94,.4)}
+.submarine{width:min(250px,62vw);margin-top:20px;animation:subFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 16px 18px rgba(6,58,94,.3))}
+@keyframes subFloat{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-13px) rotate(1.4deg)}}
+.guest-box{margin-top:22px;background:rgba(255,255,255,.92);border-radius:20px;padding:14px 26px;box-shadow:var(--shadow);min-width:min(320px,86vw)}
+.guest-box small{display:block;font-weight:800;color:#5b8299;font-size:.8rem}
+.guest-box strong{font-family:'Baloo 2';font-size:1.35rem;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 32px;min-height:52px;
+  font-family:'Baloo 2';font-weight:700;font-size:1.08rem;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.btn:active{transform:scale(.96)}
+.btn-coral{background:linear-gradient(180deg,#ff8a76,var(--coral-d));color:#fff;box-shadow:0 12px 26px rgba(242,84,63,.45),inset 0 2px 0 rgba(255,255,255,.45)}
+.btn-coral:hover{transform:translateY(-2px)}
+#openBtn{margin-top:24px;animation:btnPulse 2s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 12px 26px rgba(242,84,63,.45),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 12px 26px rgba(242,84,63,.45),0 0 0 13px rgba(255,255,255,0)}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:170px;z-index:2;pointer-events:none}
+.wave{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:waveMove linear infinite}
+.wave svg{width:100%;height:100%}
+.wave.w1{opacity:.35;animation-duration:11s;bottom:34px}
+.wave.w2{opacity:.55;animation-duration:7.5s;bottom:16px;animation-direction:reverse}
+.wave.w3{opacity:.92;animation-duration:5s}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#dive{position:fixed;inset:0;z-index:49;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(34,184,207,.0),rgba(6,58,94,.92));transition:opacity .9s ease}
+#dive.on{opacity:1}
+
+/* ---------- content ---------- */
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:34px 26px;text-align:center;position:relative}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.sec-label{display:inline-block;font-weight:900;letter-spacing:.18em;font-size:.7rem;text-transform:uppercase;
+  color:var(--sea);background:var(--foam);padding:6px 14px;border-radius:999px}
+h2{font-size:clamp(1.7rem,7vw,2.3rem);font-weight:800;color:var(--navy);margin-top:14px}
+.lead{margin-top:12px;color:#40657d;font-weight:600;line-height:1.65}
+.hero{padding-top:56px;text-align:center}
+.hero .hello{color:#eafaff;font-weight:800;text-shadow:0 2px 12px rgba(6,58,94,.45);line-height:1.6;max-width:520px;margin:0 auto}
+.octo{width:min(270px,70vw);margin:8px auto 0;animation:subFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 18px 20px rgba(6,58,94,.3))}
+.hero h1{font-size:clamp(2.9rem,14vw,4.6rem);font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(10,93,143,.4),0 16px 36px rgba(6,58,94,.4)}
+.hero .age{display:inline-block;margin-top:6px;background:var(--sun);color:#7a4d00;font-family:'Baloo 2';font-weight:800;
+  font-size:1.15rem;padding:8px 24px;border-radius:999px;box-shadow:0 10px 22px rgba(255,201,77,.45);transform:rotate(-2deg)}
+.hero .when{margin-top:20px;color:#fff;font-weight:900;font-size:1.08rem;text-shadow:0 2px 12px rgba(6,58,94,.5)}
+.jelly{position:absolute;width:74px;animation:jellyFloat 5s ease-in-out infinite;opacity:.95}
+.jelly.j1{top:70px;left:2%}
+.jelly.j2{top:150px;right:2%;width:56px;animation-delay:-2.4s}
+@keyframes jellyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.jelly .dome{transform-origin:50% 30%;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1,1)}50%{transform:scale(.93,1.07)}}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.count div{background:linear-gradient(180deg,#0e7fb8,#0a558c);border-radius:18px;padding:16px 4px;color:#fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 20px rgba(10,85,140,.3)}
+.count b{font-family:'Baloo 2';font-size:clamp(1.5rem,7vw,2.1rem);display:block;line-height:1}
+.count span{font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.btn-sea{background:linear-gradient(180deg,#22b8cf,#0e7fb8);color:#fff;box-shadow:0 12px 24px rgba(14,127,184,.4),inset 0 2px 0 rgba(255,255,255,.4);margin-top:24px}
+
+.detail-grid{display:grid;gap:14px;margin-top:24px;text-align:left}
+@media(min-width:560px){.detail-grid{grid-template-columns:1fr 1fr}}
+.detail{display:flex;gap:14px;align-items:flex-start;background:#eef9fc;border:2px solid #d7f0f7;border-radius:20px;padding:18px}
+.detail .ic{flex:0 0 48px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#fff;box-shadow:0 6px 14px rgba(10,85,140,.14)}
+.detail h3{font-size:1.05rem;color:var(--navy)}
+.detail p{color:#40657d;font-weight:600;line-height:1.55;margin-top:3px;font-size:.95rem}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.act{border-radius:22px;padding:22px 14px 18px;color:#fff;box-shadow:var(--shadow)}
+.act svg{width:64px;height:64px;margin:0 auto}
+.act h3{margin-top:10px;font-size:1.05rem}
+.act p{font-size:.88rem;font-weight:700;opacity:.92;line-height:1.5;margin-top:4px}
+.act.a1{background:linear-gradient(160deg,#ff8a76,#f2543f)}
+.act.a2{background:linear-gradient(160deg,#22b8cf,#0e7fb8)}
+.act.a3{background:linear-gradient(160deg,#ffc94d,#ff9d2e)}
+.act.a4{background:linear-gradient(160deg,#7b6fe0,#5546c4)}
+
+.map-frame{margin-top:22px;border-radius:20px;overflow:hidden;border:3px solid #d7f0f7}
+.map-frame iframe{width:100%;height:260px;border:0;display:block}
+
+form{margin-top:22px;text-align:left;display:grid;gap:14px}
+label{font-weight:900;color:var(--navy);font-size:.92rem;display:block}
+input,select,textarea{width:100%;margin-top:6px;border:2px solid #cfeaf3;background:#f4fbfe;border-radius:14px;
+  padding:13px 15px;min-height:50px;color:var(--ink);font-weight:700;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--aqua);background:#fff}
+textarea{min-height:96px;resize:vertical}
+form .btn{justify-content:center;width:100%}
+.wishes{margin-top:26px;display:grid;gap:12px;text-align:left}
+.wish{background:#eef9fc;border:2px solid #d7f0f7;border-radius:18px;padding:16px 18px;animation:wishIn .5s ease}
+@keyframes wishIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wish b{color:var(--navy);font-family:'Baloo 2'}
+.wish .tag{display:inline-block;margin-left:8px;font-size:.68rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 10px;border-radius:999px;background:#d9f6fb;color:var(--sea);vertical-align:2px}
+.wish .tag.no{background:#ffe4df;color:var(--coral-d)}
+.wish p{color:#40657d;font-weight:600;line-height:1.55;margin-top:4px}
+
+.closing{text-align:center;padding-bottom:120px}
+.crab{width:120px;margin:0 auto;animation:crabWalk 5s ease-in-out infinite}
+@keyframes crabWalk{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+.closing h2{color:#fff;text-shadow:0 3px 0 rgba(10,93,143,.4)}
+.closing p{color:#eafaff;font-weight:700;line-height:1.7;max-width:480px;margin:14px auto 0;text-shadow:0 2px 10px rgba(6,58,94,.5)}
+.closing .sign{font-family:'Baloo 2';font-size:1.5rem;color:var(--sun);margin-top:20px}
+.sample-note{margin-top:44px;font-size:.78rem;font-weight:800;color:rgba(234,250,255,.75);letter-spacing:.04em}
+.sandfloor{position:relative;height:110px;margin-top:-70px;z-index:1;pointer-events:none}
+.sandfloor svg{width:100%;height:100%}
+
+#musicBtn{position:fixed;right:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,#ff8a76,var(--coral-d));color:#fff;display:grid;place-items:center;
+  box-shadow:0 12px 26px rgba(3,40,66,.4);opacity:0;pointer-events:none;transform:translateY(14px);transition:.4s}
+#musicBtn.show{opacity:1;pointer-events:auto;transform:none}
+#musicBtn .disc{animation:spin 3.2s linear infinite}
+#musicBtn.off .disc{animation-play-state:paused;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ytWrap{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .bubble{display:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ======= COVER ======= -->
+<div id="cover" role="dialog" aria-label="Sampul undangan">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="cover-inner">
+    <span class="cover-kicker">Undangan Ulang Tahun</span>
+    <h1>Pesta <span class="accent">Bawah Laut</span></h1>
+    <p class="cover-sub">Kayla berulang tahun yang ke-7!</p>
+    <!-- kapal selam -->
+    <svg class="submarine" viewBox="0 0 300 190" aria-hidden="true">
+      <ellipse cx="150" cy="118" rx="128" ry="56" fill="#ffc94d"/>
+      <ellipse cx="150" cy="118" rx="128" ry="56" fill="none" stroke="#e8a51c" stroke-width="5"/>
+      <path d="M118 66 q6-34 34-34 q28 0 34 34 z" fill="#ffb52e" stroke="#e8a51c" stroke-width="5"/>
+      <rect x="146" y="6" width="10" height="34" rx="5" fill="#0a4d7c"/>
+      <rect x="146" y="6" width="34" height="10" rx="5" fill="#0a4d7c"/>
+      <circle cx="92" cy="118" r="24" fill="#d9f6fb" stroke="#0a4d7c" stroke-width="7"/>
+      <circle cx="152" cy="118" r="24" fill="#d9f6fb" stroke="#0a4d7c" stroke-width="7"/>
+      <circle cx="212" cy="118" r="24" fill="#d9f6fb" stroke="#0a4d7c" stroke-width="7"/>
+      <circle cx="84" cy="110" r="7" fill="#fff" opacity=".85"/>
+      <circle cx="144" cy="110" r="7" fill="#fff" opacity=".85"/>
+      <circle cx="204" cy="110" r="7" fill="#fff" opacity=".85"/>
+      <path d="M28 118 l-22-26 q26 2 30 26 q-4 24-30 26 z" fill="#ff7a6b"/>
+      <path d="M96 168 q54 18 108 0 l-8 14 q-46 12-92 0 z" fill="#0e7fb8"/>
+      <circle cx="52" cy="66" r="7" fill="#fff" opacity=".8"/><circle cx="70" cy="44" r="5" fill="#fff" opacity=".7"/>
+      <circle cx="244" cy="52" r="6" fill="#fff" opacity=".8"/><circle cx="262" cy="76" r="4" fill="#fff" opacity=".7"/>
+    </svg>
+    <div class="guest-box">
+      <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+      <strong id="guestName">Tamu Undangan</strong>
+    </div>
+    <button class="btn btn-coral" id="openBtn" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="#fff" opacity=".35"/><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-1z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+      Buka Undangan
+    </button>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <div class="wave w1"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path d="M0 90 Q75 40 150 90 T300 90 T450 90 T600 90 T750 90 T900 90 T1050 90 T1200 90 V170 H0 Z" fill="#a5ecf7"/></svg></div>
+    <div class="wave w2"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path d="M0 100 Q75 55 150 100 T300 100 T450 100 T600 100 T750 100 T900 100 T1050 100 T1200 100 V170 H0 Z" fill="#4fc3e4"/></svg></div>
+    <div class="wave w3"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path d="M0 112 Q75 70 150 112 T300 112 T450 112 T600 112 T750 112 T900 112 T1050 112 T1200 112 V170 H0 Z" fill="#1593c6"/></svg></div>
+  </div>
+</div>
+<div id="dive"></div>
+
+<!-- ======= SEA LIFE LAYER ======= -->
+<div id="sea" aria-hidden="true"><div class="rays"></div></div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <svg class="jelly j1" viewBox="0 0 80 110" aria-hidden="true"><g class="dome"><path d="M8 44 a32 32 0 0 1 64 0 q-8 8-16 0 q-8 8-16 0 q-8 8-16 0 q-8 8-16 0z" fill="#ff9ecb"/><circle cx="28" cy="30" r="5" fill="#ffc4de"/><circle cx="50" cy="24" r="4" fill="#ffc4de"/><circle cx="34" cy="40" r="2.6" fill="#7a2b52"/><circle cx="46" cy="40" r="2.6" fill="#7a2b52"/><path d="M35 47 q5 4 10 0" stroke="#7a2b52" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path d="M18 52 q-5 18 2 30 q6 11 0 24 M34 54 q-5 18 2 30 q6 11 0 24 M50 54 q-5 18 2 30 q6 11 0 24 M64 52 q-5 18 2 30" stroke="#ff9ecb" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+    <svg class="jelly j2" viewBox="0 0 80 110" aria-hidden="true"><g class="dome"><path d="M8 44 a32 32 0 0 1 64 0 q-8 8-16 0 q-8 8-16 0 q-8 8-16 0 q-8 8-16 0z" fill="#b39df5"/><circle cx="30" cy="28" r="5" fill="#d3c4fb"/><circle cx="34" cy="40" r="2.6" fill="#3d2b7a"/><circle cx="46" cy="40" r="2.6" fill="#3d2b7a"/><path d="M35 47 q5 4 10 0" stroke="#3d2b7a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path d="M20 52 q-5 18 2 30 q6 11 0 24 M40 54 q-5 18 2 30 q6 11 0 24 M60 52 q-5 18 2 30" stroke="#b39df5" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+    <p class="hello">Halo, teman-teman! Yuk menyelam bareng ke pesta ulang tahun</p>
+    <!-- gurita pegang kue -->
+    <svg class="octo" viewBox="0 0 300 270" role="img" aria-label="Gurita lucu memegang kue ulang tahun">
+      <path d="M70 196 q-34 6-40 30 q-3 16 12 18 q13 2 16-12 M96 210 q-16 22-6 38 q8 13 20 6 q11-6 5-20 M204 210 q16 22 6 38 q-8 13-20 6 q-11-6-5-20 M230 196 q34 6 40 30 q3 16-12 18 q-13 2-16-12" fill="none" stroke="#ff7a6b" stroke-width="17" stroke-linecap="round"/>
+      <path d="M58 196 a92 92 0 0 1 184 0 q0 22-24 22 H82 q-24 0-24-22z" fill="#ff8a76"/>
+      <circle cx="98" cy="112" r="11" fill="#ffb3a6"/><circle cx="196" cy="94" r="8" fill="#ffb3a6"/><circle cx="216" cy="140" r="7" fill="#ffb3a6"/>
+      <path d="M118 52 l7-20 12 16 13-22 13 22 12-16 7 20 q-32 10-64 0z" fill="#ffc94d" stroke="#e8a51c" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="112" cy="146" r="13" fill="#fff"/><circle cx="188" cy="146" r="13" fill="#fff"/>
+      <circle cx="114" cy="148" r="6.5" fill="#07304d"/><circle cx="190" cy="148" r="6.5" fill="#07304d"/>
+      <circle cx="116.5" cy="145" r="2.2" fill="#fff"/><circle cx="192.5" cy="145" r="2.2" fill="#fff"/>
+      <ellipse cx="88" cy="172" rx="13" ry="8" fill="#ffb3a6"/><ellipse cx="212" cy="172" rx="13" ry="8" fill="#ffb3a6"/>
+      <path d="M132 172 q18 16 36 0" stroke="#07304d" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- kue -->
+      <g>
+        <rect x="112" y="222" width="76" height="34" rx="8" fill="#fff"/>
+        <path d="M112 230 q10 12 19 0 q10 12 19 0 q10 12 19 0 q10 12 19 0 v-8 h-76z" fill="#22b8cf"/>
+        <rect x="126" y="196" width="48" height="28" rx="7" fill="#ffe9f2"/>
+        <path d="M126 203 q8 10 16 0 q8 10 16 0 q8 10 16 0 v-7 h-48z" fill="#ff9ecb"/>
+        <rect x="146" y="172" width="8" height="24" rx="3" fill="#ffc94d"/>
+        <path d="M150 152 q9 11 0 20 q-9-9 0-20z" fill="#ff9d2e"/>
+        <circle cx="132" cy="242" r="4" fill="#ff7a6b"/><circle cx="150" cy="246" r="4" fill="#ffc94d"/><circle cx="168" cy="242" r="4" fill="#7b6fe0"/>
+      </g>
+    </svg>
+    <h1>Kayla</h1>
+    <span class="age">Ulang Tahun ke-7</span>
+    <p class="when">Minggu, 7 Maret 2027 · 15.00 WIB</p>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="wrap reveal">
+    <div class="card">
+      <span class="sec-label">Hitung Mundur</span>
+      <h2>Sebentar Lagi Berlayar!</h2>
+      <p class="lead">Siapkan baju renang dan senyum terbaikmu. Pesta bawah laut Kayla dimulai dalam:</p>
+      <div class="count" id="countdown" aria-live="off">
+        <div><b id="cdD">0</b><span>Hari</span></div>
+        <div><b id="cdH">0</b><span>Jam</span></div>
+        <div><b id="cdM">0</b><span>Menit</span></div>
+        <div><b id="cdS">0</b><span>Detik</span></div>
+      </div>
+      <a class="btn btn-sea" target="_blank" rel="noopener"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ulang+Tahun+Kayla+ke-7&dates=20270307T080000Z/20270307T100000Z&details=Pesta+Bawah+Laut+Kayla&location=Rumah+Kayla,+Jl.+Samudra+No.11,+Serang">
+        Simpan ke Kalender</a>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="wrap reveal">
+    <div class="card">
+      <span class="sec-label">Detail Acara</span>
+      <h2>Waktu &amp; Tempat</h2>
+      <div class="detail-grid">
+        <div class="detail">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#d9f6fb"/><path d="M3 10h18" stroke="#0e7fb8" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#ff7a6b" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="15.5" r="2.4" fill="#ff7a6b"/></svg></div>
+          <div><h3>Hari &amp; Tanggal</h3><p>Minggu, 7 Maret 2027</p></div>
+        </div>
+        <div class="detail">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff3d6"/><circle cx="12" cy="12" r="9" stroke="#ffb52e" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="#07304d" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div><h3>Waktu</h3><p>15.00 WIB – selesai<br><span style="font-size:.88rem">Datang lebih awal, ya!</span></p></div>
+        </div>
+        <div class="detail">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="#ff7a6b"/><circle cx="12" cy="10" r="2.8" fill="#fff"/></svg></div>
+          <div><h3>Tempat</h3><p>Rumah Kayla<br>Jl. Samudra No. 11, Serang</p></div>
+        </div>
+        <div class="detail">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4l-4 4 3 2v10h10V10l3-2-4-4a4 4 0 0 1-8 0z" fill="#b39df5"/><path d="M7 14q2.5-2 5 0t5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+          <div><h3>Dress Code</h3><p>Biru laut atau warna cerah favoritmu</p></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Peta lokasi Rumah Kayla, Serang" loading="lazy"
+          src="https://www.google.com/maps?q=Serang,+Banten&output=embed"></iframe>
+      </div>
+      <a class="btn btn-coral" style="margin-top:22px" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Jl.+Samudra+No.11+Serang+Banten">
+        Buka di Google Maps</a>
+    </div>
+  </section>
+
+  <!-- KESERUAN -->
+  <section class="wrap reveal">
+    <div class="card">
+      <span class="sec-label">Keseruan Pesta</span>
+      <h2>Apa Saja di Bawah Laut?</h2>
+      <div class="acts">
+        <div class="act a1">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="42" width="52" height="26" rx="6" fill="#fff"/><path d="M14 48q8 9 17 0t17 0 18 0v-6H14z" fill="#22b8cf"/><rect x="24" y="24" width="32" height="20" rx="5" fill="#ffe9f2"/><rect x="37" y="8" width="6" height="16" rx="2" fill="#ffc94d"/><path d="M40 0q6 6 0 12q-6-6 0-12z" fill="#fff3d6" transform="translate(0,2)"/></svg>
+          <h3>Tiup Lilin</h3><p>Kue laut raksasa untuk Kayla</p>
+        </div>
+        <div class="act a2">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 40q16-18 36-18 14 0 24 10l6-12q3 20-2 32l-4-12q-10 10-24 10-20 0-36-10z" fill="#ffc94d"/><path d="M30 24q6 16 0 32M44 24q6 16 0 32" stroke="#ff9d2e" stroke-width="5" fill="none"/><circle cx="20" cy="36" r="3.4" fill="#07304d"/></svg>
+          <h3>Games Seru</h3><p>Berburu harta karun &amp; lomba gelembung</p>
+        </div>
+        <div class="act a3">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M18 34h44l-6 34a6 6 0 0 1-6 5H30a6 6 0 0 1-6-5z" fill="#fff"/><path d="M24 46q8-6 16 0t16 0" stroke="#22b8cf" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="24" r="13" fill="#ff9ecb"/><circle cx="34" cy="19" r="3" fill="#ffc4de"/><path d="M48 10l10-6" stroke="#f2543f" stroke-width="5" stroke-linecap="round"/></svg>
+          <h3>Snack &amp; Es Krim</h3><p>Camilan lezat untuk semua penyelam cilik</p>
+        </div>
+        <div class="act a4">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="22" width="64" height="44" rx="9" fill="#fff"/><circle cx="40" cy="44" r="13" fill="#d9f6fb" stroke="#0e7fb8" stroke-width="5"/><circle cx="40" cy="44" r="5" fill="#0a4d7c"/><rect x="28" y="13" width="24" height="11" rx="4" fill="#ffc94d"/><circle cx="64" cy="31" r="3" fill="#ff7a6b"/></svg>
+          <h3>Foto Bareng</h3><p>Pojok foto kapal selam &amp; balon laut</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="wrap reveal">
+    <div class="card">
+      <span class="sec-label">RSVP &amp; Ucapan</span>
+      <h2>Kirim Ucapan untuk Kayla</h2>
+      <p class="lead">Konfirmasi kehadiranmu dan tulis doa terbaik untuk Kayla, ya!</p>
+      <form id="rsvpForm">
+        <div><label for="fName">Nama kamu</label>
+          <input id="fName" type="text" placeholder="Tulis namamu" required maxlength="40" autocomplete="name"></div>
+        <div><label for="fAttend">Konfirmasi kehadiran</label>
+          <select id="fAttend">
+            <option value="Hadir">Hadir, siap menyelam!</option>
+            <option value="Masih ragu">Masih ragu</option>
+            <option value="Tidak hadir">Tidak bisa hadir</option>
+          </select></div>
+        <div><label for="fMsg">Ucapan &amp; doa</label>
+          <textarea id="fMsg" placeholder="Selamat ulang tahun, Kayla..." required maxlength="240"></textarea></div>
+        <button class="btn btn-coral" type="submit">Kirim Ucapan</button>
+      </form>
+      <div class="wishes" id="wishList">
+        <div class="wish"><b>Tante Rina</b><span class="tag">Hadir</span><p>Selamat ulang tahun Kayla sayang! Semoga sehat selalu dan makin pintar. Sampai jumpa di pesta bawah laut!</p></div>
+        <div class="wish"><b>Om Budi &amp; Keluarga</b><span class="tag">Hadir</span><p>Barakallah fii umrik, Kayla. Semoga jadi anak sholehah, ceria, dan membanggakan Ayah Bunda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENUTUP -->
+  <section class="wrap closing reveal">
+    <svg class="crab" viewBox="0 0 140 100" aria-hidden="true">
+      <path d="M34 62q-20 4-24 20M42 72q-16 8-16 20M106 62q20 4 24 20M98 72q16 8 16 20" stroke="#f2543f" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="34" r="16" fill="#ff7a6b"/><path d="M22 34l14-12M22 34l16 2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="118" cy="34" r="16" fill="#ff7a6b"/><path d="M118 34L104 22M118 34l-16 2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="70" cy="58" rx="42" ry="30" fill="#ff7a6b"/>
+      <path d="M56 34v-12M84 34V22" stroke="#f2543f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="56" cy="18" r="9" fill="#fff"/><circle cx="84" cy="18" r="9" fill="#fff"/>
+      <circle cx="57" cy="19" r="4" fill="#07304d"/><circle cx="85" cy="19" r="4" fill="#07304d"/>
+      <ellipse cx="46" cy="62" rx="8" ry="5" fill="#ffb3a6"/><ellipse cx="94" cy="62" rx="8" ry="5" fill="#ffb3a6"/>
+      <path d="M58 64q12 10 24 0" stroke="#07304d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h2>Sampai Jumpa di Dasar Laut!</h2>
+    <p>Terima kasih sudah membuka undangan ini. Kehadiran dan doa teman-teman adalah hadiah terindah untuk Kayla. Jangan lupa pakai baju biru laut favoritmu, ya!</p>
+    <p class="sign">Kayla &amp; Keluarga</p>
+    <p class="sample-note">Contoh undangan digital tema Dunia Laut — data fiktif untuk katalog.</p>
+  </section>
+</main>
+
+<div class="sandfloor" aria-hidden="true">
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <path d="M0 46 Q200 14 420 40 T840 36 T1200 44 V110 H0 Z" fill="#f7e3b0"/>
+    <path d="M0 66 Q260 38 520 60 T1200 62 V110 H0 Z" fill="#f2d48c"/>
+  </svg>
+</div>
+
+<button id="musicBtn" type="button" aria-label="Putar / jeda musik">
+  <svg class="disc" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M9 18V6l10-2v11" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="6.5" cy="18" r="2.8" fill="#fff"/><circle cx="16.5" cy="15" r="2.8" fill="#fff"/>
+  </svg>
+</button>
+<div id="ytWrap" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* nama tamu ?to= */
+  var params = new URLSearchParams(window.location.search);
+  var to = (params.get("to") || "").trim();
+  if (to) document.getElementById("guestName").textContent = to.slice(0, 60);
+
+  /* ---------- bangun kehidupan laut ---------- */
+  var sea = document.getElementById("sea");
+  function fishSVG(body, stripe, fin){
+    return '<svg width="100%" viewBox="0 0 120 70" aria-hidden="true">'
+      + '<g class="tail"><path d="M92 35 L116 14 Q110 35 116 56 Z" fill="'+fin+'"/></g>'
+      + '<path d="M6 35 Q34 6 68 10 Q96 14 100 35 Q96 56 68 60 Q34 64 6 35Z" fill="'+body+'"/>'
+      + '<path d="M44 12 Q52 35 44 58 L58 60 Q66 35 58 10Z" fill="'+stripe+'" opacity=".85"/>'
+      + '<path d="M52 44 Q64 52 58 64 Q46 58 52 44Z" fill="'+fin+'"/>'
+      + '<circle cx="26" cy="30" r="5" fill="#07304d"/><circle cx="28" cy="28" r="1.8" fill="#fff"/>'
+      + '<path d="M8 40 Q14 44 20 41" stroke="#07304d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  }
+  var turtleSVG = '<svg width="100%" viewBox="0 0 150 90" aria-hidden="true">'
+    + '<path d="M52 66 q-14 14-26 12 q8-16 20-20zM104 66 q12 14 24 12 q-8-16-18-20z" fill="#3fae7a"/>'
+    + '<ellipse cx="76" cy="46" rx="48" ry="30" fill="#2e8b62"/>'
+    + '<ellipse cx="76" cy="42" rx="38" ry="23" fill="#3fae7a"/>'
+    + '<path d="M56 26 l14-6 14 6 4 14-8 12H62l-8-12z" fill="#2e8b62" opacity=".75"/>'
+    + '<circle cx="132" cy="42" r="14" fill="#57c48d"/>'
+    + '<circle cx="137" cy="39" r="3" fill="#07304d"/><circle cx="138" cy="38" r="1.1" fill="#fff"/>'
+    + '<path d="M140 48 q4 3 8 0" stroke="#07304d" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="128" cy="50" rx="5" ry="3.4" fill="#ffb3a6"/></svg>';
+  var swimmers = [
+    {html:fishSVG("#ffc94d","#ff9d2e","#ff7a6b"), w:92,  top:"16%", dur:26, delay:-6},
+    {html:fishSVG("#ff9ecb","#ff6fae","#b39df5"), w:70,  top:"30%", dur:34, delay:-20, rev:true},
+    {html:fishSVG("#22b8cf","#0e7fb8","#ffc94d"), w:80,  top:"58%", dur:30, delay:-14},
+    {html:fishSVG("#ff7a6b","#fff","#ffc94d"),    w:60,  top:"72%", dur:24, delay:-3, rev:true},
+    {html:fishSVG("#7b6fe0","#b39df5","#22b8cf"), w:66,  top:"84%", dur:38, delay:-26},
+    {html:turtleSVG,                               w:150, top:"44%", dur:64, delay:-30}
+  ];
+  swimmers.forEach(function(s){
+    var d = document.createElement("div");
+    d.className = "swim" + (s.rev ? " rev" : "");
+    d.style.width = s.w + "px"; d.style.top = s.top;
+    d.style.animationDuration = s.dur + "s"; d.style.animationDelay = s.delay + "s";
+    d.style.opacity = ".92";
+    d.innerHTML = '<div class="bob">' + s.html + "</div>";
+    sea.appendChild(d);
+  });
+
+  /* rumput laut & karang bawah */
+  function weedSVG(color, h){
+    return '<svg width="46" height="'+h+'" viewBox="0 0 46 160" preserveAspectRatio="none" aria-hidden="true">'
+      + '<path d="M12 160 Q2 110 14 74 Q24 44 12 6 Q30 40 24 78 Q18 118 26 160Z" fill="'+color+'"/>'
+      + '<path d="M32 160 Q26 122 34 92 Q42 64 34 34 Q46 66 42 98 Q38 130 42 160Z" fill="'+color+'" opacity=".72"/></svg>';
+  }
+  [["2%","#1d9e75",150,0],["8%","#27b98a",105,-1.6],["88%","#1d9e75",140,-.8],["94%","#27b98a",100,-2.4]].forEach(function(w){
+    var d = document.createElement("div");
+    d.className = "weed"; d.style.left = w[0]; d.style.animationDelay = w[3] + "s";
+    d.innerHTML = weedSVG(w[1], w[2]); sea.appendChild(d);
+  });
+
+  /* gelembung naik terus */
+  if (!reduced){
+    for (var i = 0; i < 22; i++){
+      var b = document.createElement("span");
+      b.className = "bubble";
+      var size = 6 + Math.random() * 20;
+      b.style.width = b.style.height = size + "px";
+      b.style.left = (Math.random() * 98) + "%";
+      b.style.animationDuration = (9 + Math.random() * 10) + "s";
+      b.style.animationDelay = (-Math.random() * 16) + "s";
+      sea.appendChild(b);
+    }
+  }
+
+  /* ---------- musik YouTube tersembunyi ---------- */
+  var player = null, musicOn = false, ytReady = false, wantPlay = false;
+  var musicBtn = document.getElementById("musicBtn");
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player("ytWrap", {
+      width: "1", height: "1", videoId: "CmvkalzUui4",
+      playerVars: {autoplay:0, controls:0, loop:1, playlist:"CmvkalzUui4", playsinline:1, rel:0},
+      events: {
+        onReady: function(){ ytReady = true; if (wantPlay) playMusic(); },
+        onStateChange: function(e){
+          musicOn = (e.data === YT.PlayerState.PLAYING);
+          musicBtn.classList.toggle("off", !musicOn);
+        }
+      }
+    });
+  };
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+  function playMusic(){
+    wantPlay = true;
+    if (ytReady && player && player.playVideo){ player.unMute(); player.setVolume(70); player.playVideo(); }
+  }
+  musicBtn.addEventListener("click", function(){
+    if (!player || !ytReady){ playMusic(); return; }
+    if (musicOn){ player.pauseVideo(); wantPlay = false; }
+    else playMusic();
+  });
+
+  /* ---------- buka undangan: menyelam ---------- */
+  var cover = document.getElementById("cover"), dive = document.getElementById("dive");
+  document.getElementById("openBtn").addEventListener("click", function(){
+    dive.classList.add("on");
+    cover.classList.add("gone");
+    document.body.classList.remove("locked");
+    musicBtn.classList.add("show");
+    playMusic();
+    window.scrollTo(0, 0);
+    setTimeout(function(){ dive.classList.remove("on"); cover.style.display = "none"; }, 1300);
+  });
+
+  /* ---------- countdown ---------- */
+  var target = new Date("2027-03-07T15:00:00+07:00").getTime();
+  var el = {d:cdD, h:cdH, m:cdM, s:cdS};
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var diff = Math.max(0, target - Date.now());
+    el.d.textContent = Math.floor(diff / 864e5);
+    el.h.textContent = pad(Math.floor(diff / 36e5) % 24);
+    el.m.textContent = pad(Math.floor(diff / 6e4) % 60);
+    el.s.textContent = pad(Math.floor(diff / 1e3) % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- reveal saat scroll ---------- */
+  if ("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(n){ io.observe(n); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
+  }
+
+  /* ---------- RSVP ---------- */
+  var form = document.getElementById("rsvpForm"), list = document.getElementById("wishList");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var attend = document.getElementById("fAttend").value;
+    var msg = document.getElementById("fMsg").value.trim();
+    if (!name || !msg) return;
+    var div = document.createElement("div");
+    div.className = "wish";
+    var b = document.createElement("b"); b.textContent = name;
+    var tagEl = document.createElement("span");
+    tagEl.className = "tag" + (attend === "Tidak hadir" ? " no" : "");
+    tagEl.textContent = attend;
+    var p = document.createElement("p"); p.textContent = msg;
+    div.appendChild(b); div.appendChild(tagEl); div.appendChild(p);
+    list.insertBefore(div, list.firstChild);
+    form.reset();
+    div.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
+  });
+})();
+</script>
+</body>
+</html>
