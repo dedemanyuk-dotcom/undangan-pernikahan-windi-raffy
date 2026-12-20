@@ -205,14 +205,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);outline-o
 #ytPlayer{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:1}
 #ytPlayer iframe{width:320px;height:180px;border:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-.petal{position:fixed;top:-4vh;z-index:40;pointer-events:none;border-radius:80% 0 80% 0;opacity:.55;
-  background:linear-gradient(135deg,#e8b7bd,#a63a4c);animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(-6vw,112vh,0) rotate(560deg)}}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .petal{display:none} html{scroll-behavior:auto}
+  #petals{display:none} html{scroll-behavior:auto}
   #musicBtn.playing svg{animation:none}
 }
 .toast{position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -314,11 +312,54 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);outline-o
   window.__music={play:play,pause:pause,
     toggle:function(){if(isPlaying||wantPlay&&retryTimer){pause();return false;}play();return true;},
     playing:function(){return isPlaying;}};
+  /* Kelopak bunga berjatuhan: canvas ringan, mulai setelah sampul dibuka.
+     Warna krem / pale gold / merah muda burgundy, jatuh perlahan sambil
+     bergoyang, pointer-events none jadi tidak mengganggu sentuhan/teks. */
+  var petalsStarted=false;
+  function startPetals(){
+    if(petalsStarted)return;petalsStarted=true;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var cv=document.getElementById('petals');if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d');
+    var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var COLORS=['247,236,220','232,207,159','220,192,138','232,183,189','217,154,164'];
+    function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    resize();window.addEventListener('resize',resize);
+    function make(top){
+      return{x:Math.random()*W,y:top?-24-Math.random()*H*0.3:Math.random()*H,
+        s:7+Math.random()*9,vy:22+Math.random()*30,sway:14+Math.random()*22,
+        phase:Math.random()*Math.PI*2,spin:(Math.random()-0.5)*1.4,rot:Math.random()*Math.PI*2,
+        c:COLORS[Math.floor(Math.random()*COLORS.length)],a:0.35+Math.random()*0.4};
+    }
+    var ps=[],i,N=window.innerWidth<560?24:32;
+    for(i=0;i<N;i++)ps.push(make(false));
+    var last=performance.now();
+    function frame(now){
+      var dt=Math.min(0.05,(now-last)/1000);last=now;
+      ctx.clearRect(0,0,W,H);
+      for(var j=0;j<ps.length;j++){
+        var p=ps[j];
+        p.y+=p.vy*dt;p.phase+=dt*1.1;p.rot+=p.spin*dt;
+        if(p.y>H+24){ps[j]=make(true);continue;}
+        ctx.save();
+        ctx.translate(p.x+Math.sin(p.phase)*p.sway,p.y);
+        ctx.rotate(p.rot+Math.sin(p.phase)*0.5);
+        ctx.fillStyle='rgba('+p.c+','+p.a+')';
+        ctx.beginPath();
+        ctx.moveTo(0,-p.s);
+        ctx.bezierCurveTo(p.s*0.85,-p.s*0.45,p.s*0.7,p.s*0.6,0,p.s);
+        ctx.bezierCurveTo(-p.s*0.7,p.s*0.6,-p.s*0.85,-p.s*0.45,0,-p.s);
+        ctx.fill();ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
   document.getElementById('openBtn').addEventListener('click',function(){
     document.getElementById('cover').classList.add('open');
     document.body.classList.remove('locked');
     var mb=document.getElementById('musicBtn');if(mb)mb.classList.add('show');
-    play();
+    play();startPetals();
   });
 })();
 </script>
@@ -503,6 +544,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);outline-o
   </section>
 </main>
 
+<canvas id="petals" aria-hidden="true"></canvas>
+
 <div id="lightbox" role="dialog" aria-label="Foto diperbesar">
   <button type="button" id="lbClose" aria-label="Tutup">✕</button>
   <img id="lbImg" alt="Foto mempelai diperbesar">
@@ -539,23 +582,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);outline-o
     document.getElementById('cover').classList.add('open');
     document.body.classList.remove('locked');
     document.getElementById('musicBtn').classList.add('show');
-    window.__music.play();petals();
+    window.__music.play();
     setTimeout(function(){window.scrollTo({top:0});},60);
   });
-
-  /* Kelopak jatuh */
-  function petals(){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    for(var i=0;i<14;i++){
-      var p=document.createElement('div');p.className='petal';
-      var s=9+Math.random()*11;
-      p.style.width=s+'px';p.style.height=s*0.82+'px';
-      p.style.left=(Math.random()*100)+'vw';
-      p.style.animationDuration=(11+Math.random()*10)+'s';
-      p.style.animationDelay=(-Math.random()*14)+'s';
-      document.body.appendChild(p);
-    }
-  }
 
   /* Reveal saat scroll */
   var io=new IntersectionObserver(function(es){
