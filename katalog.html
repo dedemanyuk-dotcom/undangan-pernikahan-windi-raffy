@@ -111,6 +111,92 @@ section{padding:64px 0 8px}
 .c-rustic .photo{background:#fff;padding:8px 8px 26px;transform:rotate(-3deg);box-shadow:0 12px 24px rgba(107,79,46,.28);width:158px}
 .c-rustic .names{color:#7a5a34}
 
+/* ---------- TEMPLATE MOTION (keluarga & anak) ---------- */
+.tpl-grid-4{grid-template-columns:repeat(2,1fr);max-width:840px;margin:0 auto}
+.badge-motion{position:absolute;top:14px;right:14px;z-index:3;background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#fff8ea;font-size:10.5px;font-weight:800;letter-spacing:.18em;padding:6px 12px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(120,80,20,.35)}
+.cover .scene{height:152px;margin:12px auto 8px;display:grid;place-items:center;position:relative;z-index:1}
+.cover .scene svg{width:min(210px,72vw);height:auto;overflow:visible}
+.layanan-actions{display:grid;gap:8px;width:100%}
+.layanan-actions .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.layanan-actions .btn{width:100%;padding:10px 6px}
+.c-ultah{background:linear-gradient(165deg,#fff3e2,#ffe0ec 55%,#dcecff);color:#8a4a63}
+.c-ultah .names{color:#c2507a}
+.c-aqiqah{background:linear-gradient(165deg,#f2f8ec,#d8ecd9);color:#3f5c46}
+.c-aqiqah .names{color:#2f6b4f}
+.c-khitanan{background:linear-gradient(165deg,#1a2c57,#0a1530);color:#e8d9ae}
+.c-khitanan .names{color:#eccd8a}
+.c-tasyakuran{background:linear-gradient(165deg,#f9e8d6,#eec39e);color:#7a4326}
+.c-tasyakuran .names{color:#9c4a24}
+.c-dino{background:linear-gradient(165deg,#eaf7e4,#b9e4c2);color:#2e5d3a}
+.c-dino .names{color:#2f7a44}
+.c-antariksa{background:linear-gradient(165deg,#232a63,#090e2c);color:#dfe6ff}
+.c-antariksa .names{color:#ffffff}
+.c-unicorn{background:linear-gradient(165deg,#fdeef7,#e2d9fb);color:#7a4a86}
+.c-unicorn .names{color:#b0529e}
+.c-safari{background:linear-gradient(165deg,#fdf0d8,#f6c384);color:#7a4a1e}
+.c-safari .names{color:#b35c1e}
+.c-laut{background:linear-gradient(180deg,#cdeffb,#57b6d9 55%,#1f7aa8);color:#eaf9ff}
+.c-laut .names{color:#ffffff;text-shadow:0 2px 12px rgba(6,60,90,.45)}
+.confetti{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;z-index:2;
+  animation:confFall linear infinite;pointer-events:none}
+.bubble{position:absolute;bottom:-18px;border-radius:50%;z-index:2;pointer-events:none;
+  border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.20);animation:bubRise linear infinite}
+.a-sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}
+.a-sway-b{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}
+.a-bob{animation:bob 2.6s ease-in-out infinite alternate}
+.a-twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 1.7s ease-in-out infinite alternate}
+.a-flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .45s ease-in-out infinite alternate}
+.a-gate-l{transform-box:fill-box;transform-origin:0 50%;animation:gateOpen 4.6s ease-in-out infinite}
+.a-gate-r{transform-box:fill-box;transform-origin:100% 50%;animation:gateOpen 4.6s ease-in-out infinite}
+.a-door{transform-box:fill-box;transform-origin:0 50%;animation:doorOpen 4.6s ease-in-out infinite}
+.a-glow{animation:glowPulse 4.6s ease-in-out infinite}
+.a-egg{transform-box:fill-box;transform-origin:50% 100%;animation:eggRock 1.5s ease-in-out infinite alternate}
+.a-shell{animation:shellLift 3s ease-in-out infinite alternate}
+.a-rocket{animation:rocketFly 2.8s ease-in-out infinite alternate}
+.a-shoot{animation:shoot 4.2s ease-in infinite}
+.a-rainbow{stroke-dasharray:340;animation:rainbowDraw 5s ease-in-out infinite alternate}
+.a-trot{animation:trot .55s ease-in-out infinite alternate}
+.a-leg{transform-box:fill-box;transform-origin:50% 0;animation:legSwing .55s ease-in-out infinite alternate}
+.a-leg2{transform-box:fill-box;transform-origin:50% 0;animation:legSwing .55s ease-in-out infinite alternate-reverse}
+.a-sun{animation:sunRise 4.5s ease-in-out infinite alternate}
+.a-walk{animation:walkX 6s ease-in-out infinite alternate}
+.a-swim{animation:swimX 7s ease-in-out infinite}
+.a-swim2{animation:swimX2 9s ease-in-out infinite}
+.a-jelly{transform-box:fill-box;transform-origin:center;animation:jellyPulse 2.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.15)}}
+@keyframes flame{from{transform:scaleY(.82) skewX(-4deg)}to{transform:scaleY(1.12) skewX(4deg)}}
+@keyframes confFall{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:1}88%{opacity:1}
+  100%{transform:translateY(350px) rotate(560deg);opacity:0}}
+@keyframes bubRise{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}
+  100%{transform:translateY(-370px);opacity:0}}
+@keyframes gateOpen{0%,18%{transform:scaleX(1)}45%,82%{transform:scaleX(.14)}100%{transform:scaleX(1)}}
+@keyframes doorOpen{0%,18%{transform:scaleX(1)}45%,82%{transform:scaleX(.16)}100%{transform:scaleX(1)}}
+@keyframes glowPulse{0%,18%{opacity:.15}45%,82%{opacity:.95}100%{opacity:.15}}
+@keyframes eggRock{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes shellLift{from{transform:translateY(0) rotate(0)}to{transform:translateY(-9px) rotate(-14deg)}}
+@keyframes rocketFly{from{transform:translateY(7px)}to{transform:translateY(-13px)}}
+@keyframes shoot{0%,55%{transform:translate(0,0);opacity:0}62%{opacity:1}
+  78%,100%{transform:translate(-86px,44px);opacity:0}}
+@keyframes rainbowDraw{from{stroke-dashoffset:340}to{stroke-dashoffset:0}}
+@keyframes trot{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes legSwing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes sunRise{from{transform:translateY(16px)}to{transform:translateY(-7px)}}
+@keyframes walkX{from{transform:translateX(-9px)}to{transform:translateX(11px)}}
+@keyframes swimX{0%{transform:translateX(-78px);opacity:0}14%{opacity:1}86%{opacity:1}
+  100%{transform:translateX(215px);opacity:0}}
+@keyframes swimX2{0%{transform:translateX(215px);opacity:0}14%{opacity:1}86%{opacity:1}
+  100%{transform:translateX(-95px);opacity:0}}
+@keyframes jellyPulse{from{transform:scale(1,1)}to{transform:scale(1.12,.86)}}
+@media (max-width:640px){.tpl-grid-4{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .cover .scene *, .confetti, .bubble{animation:none!important}
+  .confetti,.bubble{display:none}
+}
+
 /* ---------- FITUR ---------- */
 .fitur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .fitur{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -232,7 +318,8 @@ footer a{color:#fff;font-weight:700;text-decoration:none;display:inline-block;pa
         <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital"><svg><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
       </div>
       <div class="hero-points">
-        <span><i>✦</i> 6 tema pernikahan siap demo</span>
+        <span><i>✦</i> 15 template siap demo</span>
+        <span><i>✦</i> Motion interaktif</span>
         <span><i>✦</i> Nama tamu personal</span>
         <span><i>✦</i> Tanpa aplikasi, ringan di HP</span>
       </div>
@@ -262,20 +349,32 @@ footer a{color:#fff;font-weight:700;text-decoration:none;display:inline-block;pa
       <article class="layanan">
         <div class="ic"><svg><use href="#i-cake"/></svg></div>
         <h3>Ulang Tahun</h3>
-        <p>Undangan ultah anak maupun dewasa dengan tema warna ceria, foto, dan musik favorit.</p>
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20ulang%20tahun"><svg><use href="#i-wa"/></svg>Tanya / Pesan</a>
+        <p>Undangan ultah anak maupun dewasa dengan confetti, balon terbang, dan lilin yang bisa ditiup.</p>
+        <div class="layanan-actions">
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/ulang-tahun.html?to=Tamu+Undangan">Lihat Demo</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20ulang%20tahun"><svg><use href="#i-wa"/></svg>Tanya / Pesan</a>
+        </div>
       </article>
       <article class="layanan">
         <div class="ic"><svg><use href="#i-baby"/></svg></div>
         <h3>Aqiqah &amp; Khitanan</h3>
-        <p>Undangan syukuran buah hati yang lembut dan berkesan, lengkap dengan foto dan doa.</p>
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20aqiqah%20%2F%20khitanan"><svg><use href="#i-wa"/></svg>Tanya / Pesan</a>
+        <p>Undangan syukuran buah hati yang lembut dan berkesan — mainan gantung berayun hingga gerbang masjid terbuka.</p>
+        <div class="layanan-actions">
+          <div class="row">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/aqiqah.html?to=Tamu+Undangan">Demo Aqiqah</a>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/khitanan.html?to=Tamu+Undangan">Demo Khitanan</a>
+          </div>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20aqiqah%20%2F%20khitanan"><svg><use href="#i-wa"/></svg>Tanya / Pesan</a>
+        </div>
       </article>
       <article class="layanan">
         <div class="ic"><svg><use href="#i-spark"/></svg></div>
         <h3>Acara Lainnya</h3>
-        <p>Tasyakuran, pengajian, reuni, acara kantor, dan komunitas — tema menyesuaikan acara Anda.</p>
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20untuk%20acara%20lainnya"><svg><use href="#i-wa"/></svg>Tanya / Pesan</a>
+        <p>Tasyakuran, pengajian, reuni, acara kantor, dan komunitas — tema dan motion menyesuaikan acara Anda.</p>
+        <div class="layanan-actions">
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/tasyakuran.html?to=Tamu+Undangan">Lihat Demo</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20untuk%20acara%20lainnya"><svg><use href="#i-wa"/></svg>Tanya / Pesan</a>
+        </div>
       </article>
     </div>
   </div>
@@ -394,6 +493,427 @@ footer a{color:#fff;font-weight:700;text-decoration:none;display:inline-block;pa
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/rustic.html?to=Tamu+Undangan">Lihat Demo</a>
             <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Rustic%20Kraft"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="template-keluarga">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="orn">✦ ✦ ✦</div>
+      <h2>Template Acara Keluarga</h2>
+      <p>Contoh nyata untuk ulang tahun, aqiqah, khitanan, dan tasyakuran — semuanya hidup dengan motion saat undangan dibuka. Klik <strong>Lihat Demo</strong> untuk mencobanya.</p>
+    </div>
+    <div class="tpl-grid tpl-grid-4">
+
+      <article class="tpl">
+        <div class="cover c-ultah">
+          <span class="badge-motion">✦ MOTION</span>
+          <span class="confetti" style="left:8%;background:#f27ba7;animation-duration:3.4s"></span>
+          <span class="confetti" style="left:20%;background:#f6c453;animation-duration:4.1s;animation-delay:.7s"></span>
+          <span class="confetti" style="left:36%;background:#6fc3df;animation-duration:3.7s;animation-delay:1.3s"></span>
+          <span class="confetti" style="left:58%;background:#9b8cf2;animation-duration:4.4s;animation-delay:.4s"></span>
+          <span class="confetti" style="left:74%;background:#7fd8a4;animation-duration:3.5s;animation-delay:1.8s"></span>
+          <span class="confetti" style="left:88%;background:#f27ba7;animation-duration:4s;animation-delay:1s"></span>
+          <div class="kicker">Ulang Tahun</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Kue ulang tahun tiga tingkat dengan balon dan confetti">
+              <g class="a-bob"><ellipse cx="34" cy="42" rx="17" ry="21" fill="#f27ba7"/><path d="M34 63q-4 12 2 22" fill="none" stroke="#c2507a" stroke-width="1.6"/></g>
+              <g class="a-bob" style="animation-delay:.8s"><ellipse cx="168" cy="38" rx="16" ry="20" fill="#6fc3df"/><path d="M168 58q4 12-2 22" fill="none" stroke="#3d8fb5" stroke-width="1.6"/></g>
+              <g class="a-bob" style="animation-delay:1.5s"><ellipse cx="150" cy="66" rx="12" ry="15" fill="#f6c453"/><path d="M150 81q-3 9 1 16" fill="none" stroke="#c9962e" stroke-width="1.4"/></g>
+              <ellipse cx="100" cy="136" rx="52" ry="7" fill="#f3c6d8"/>
+              <rect x="58" y="106" width="84" height="28" rx="6" fill="#f7a8c4"/>
+              <rect x="68" y="84" width="64" height="24" rx="6" fill="#fff6ea"/>
+              <rect x="78" y="64" width="44" height="22" rx="6" fill="#a8d8f0"/>
+              <path d="M78 70q6 8 11 0q6 8 11 0q6 8 11 0q6 8 11 0v-6H78Z" fill="#fff"/>
+              <circle cx="74" cy="120" r="3.4" fill="#fff"/><circle cx="92" cy="124" r="3.4" fill="#f6c453"/><circle cx="110" cy="120" r="3.4" fill="#fff"/><circle cx="126" cy="124" r="3.4" fill="#6fc3df"/>
+              <g stroke-linecap="round"><path d="M88 64V48" stroke="#f27ba7" stroke-width="4"/><path d="M100 64V44" stroke="#6fc3df" stroke-width="4"/><path d="M112 64V48" stroke="#f6c453" stroke-width="4"/></g>
+              <ellipse class="a-flame" cx="88" cy="42" rx="4" ry="7" fill="#ffb03a"/>
+              <ellipse class="a-flame" cx="100" cy="38" rx="4" ry="7" fill="#ffb03a" style="animation-delay:.15s"/>
+              <ellipse class="a-flame" cx="112" cy="42" rx="4" ry="7" fill="#ffb03a" style="animation-delay:.3s"/>
+            </svg>
+          </div>
+          <div class="names script">Nayla</div>
+          <div class="date">Ulang Tahun ke-7</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Ulang Tahun Balon Pastel</h3>
+          <p>Ledakan confetti dan balon terbang saat dibuka, lilin kue bisa diketuk untuk ditiup padam.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/ulang-tahun.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Ulang%20Tahun%20Balon%20Pastel"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-aqiqah">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Aqiqah &amp; Tasyakuran</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Mainan gantung bayi berayun dengan bintang dan bulan sabit">
+              <path class="a-twinkle" d="M28 34l2.4 6 6 2.4-6 2.4L28 51l-2.4-6.2-6-2.4 6-2.4Z" fill="#d9b878"/>
+              <path class="a-twinkle" style="animation-delay:.6s" d="M174 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#d9b878"/>
+              <circle class="a-twinkle" style="animation-delay:1s" cx="164" cy="24" r="3" fill="#b98a3e"/>
+              <g class="a-sway">
+                <path d="M100 2v16" stroke="#b98a3e" stroke-width="2"/>
+                <path d="M42 36Q100 12 158 36" fill="none" stroke="#b98a3e" stroke-width="3" stroke-linecap="round"/>
+                <path d="M55 30v34M100 24v40M145 30v34" stroke="#a9bc8a" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <polygon points="55,64 59,74.5 70,75 61.5,81.5 64.5,92 55,85.5 45.5,92 48.5,81.5 40,75 51,74.5" fill="#e9c46a" stroke="#b98a3e" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M112 66a17 17 0 1 0 11 28a13.5 13.5 0 1 1-11-28Z" fill="#e9c46a" stroke="#b98a3e" stroke-width="1.4"/>
+                <g fill="#ffffff" stroke="#cfe0c8" stroke-width="1.6">
+                  <ellipse cx="134" cy="82" rx="14" ry="10"/><ellipse cx="148" cy="78" rx="15" ry="12"/><ellipse cx="158" cy="84" rx="11" ry="8"/>
+                </g>
+                <circle cx="146" cy="80" r="1.8" fill="#3f5c46"/><circle cx="154" cy="80" r="1.8" fill="#3f5c46"/>
+                <path d="M146 86q4 3 8 0" fill="none" stroke="#3f5c46" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <ellipse cx="100" cy="134" rx="58" ry="7" fill="#cfe5d2"/>
+              <path d="M52 132q6-12 12 0M136 132q6-12 12 0" fill="none" stroke="#8fae7c" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="names script">Baby Zayn</div>
+          <div class="date">Syukuran Kelahiran</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Aqiqah Mint Gold</h3>
+          <p>Mainan gantung bayi berayun lembut, tirai mihrab terbuka berlapis, bintang berkelip dan berjatuhan.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/aqiqah.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Aqiqah%20Mint%20Gold"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-khitanan">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Walimatul Khitan</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Gerbang masjid terbuka dengan kubah dan lentera emas">
+              <circle class="a-twinkle" cx="30" cy="26" r="2.4" fill="#eccd8a"/>
+              <circle class="a-twinkle" style="animation-delay:.7s" cx="172" cy="20" r="2.4" fill="#eccd8a"/>
+              <path class="a-twinkle" style="animation-delay:.4s" d="M160 44l1.8 4.6 4.6 1.8-4.6 1.8L160 57l-1.8-4.8-4.6-1.8 4.6-1.8Z" fill="#eccd8a"/>
+              <g fill="#22386b" stroke="#c9a24d" stroke-width="1.6">
+                <rect x="30" y="58" width="11" height="82"/><rect x="159" y="58" width="11" height="82"/>
+              </g>
+              <path d="M27 58l8.5-16L44 58Z" fill="#c9a24d"/><path d="M156 58l8.5-16L173 58Z" fill="#c9a24d"/>
+              <path d="M70 46Q100 8 130 46Z" fill="#c9a24d"/>
+              <path d="M100 8V0" stroke="#eccd8a" stroke-width="2"/><circle cx="100" cy="12" r="3" fill="#eccd8a"/>
+              <path d="M54 140V80Q54 42 100 38Q146 42 146 80V140Z" fill="#1d3263" stroke="#c9a24d" stroke-width="1.8"/>
+              <path class="a-glow" d="M78 140V88Q78 68 100 60Q122 68 122 88V140Z" fill="#ffd98a"/>
+              <path class="a-gate-l" d="M78 140V88Q78 68 100 60V140Z" fill="#2a4785" stroke="#c9a24d" stroke-width="1.6"/>
+              <path class="a-gate-r" d="M122 140V88Q122 68 100 60V140Z" fill="#2a4785" stroke="#c9a24d" stroke-width="1.6"/>
+              <g class="a-sway"><path d="M64 52v12" stroke="#c9a24d" stroke-width="1.4"/><path d="M58 64h12l-2.4 14h-7.2Z" fill="#e9c46a"/><circle cx="64" cy="71" r="2.6" fill="#fff3cf"/></g>
+              <g class="a-sway" style="animation-delay:.9s"><path d="M136 52v12" stroke="#c9a24d" stroke-width="1.4"/><path d="M130 64h12l-2.4 14h-7.2Z" fill="#e9c46a"/><circle cx="136" cy="71" r="2.6" fill="#fff3cf"/></g>
+              <path d="M22 140h156" stroke="#c9a24d" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="names script">Rafka</div>
+          <div class="date">Mohon Doa Restu</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Khitanan Navy Gold</h3>
+          <p>Gerbang masjid terbuka dua sisi saat dibuka, lentera berayun, kilau emas menyapu nama.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/khitanan.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Khitanan%20Navy%20Gold"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-tasyakuran">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Tasyakuran</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Pintu rumah terbuka dengan cahaya hangat dan tanaman tropis">
+              <circle class="a-bob" cx="168" cy="30" r="14" fill="#f2b04e"/>
+              <rect x="52" y="64" width="96" height="74" rx="3" fill="#fff6ea" stroke="#d9a877" stroke-width="1.6"/>
+              <path d="M36 68L100 28l64 40-13 0L100 40 49 68Z" fill="#b85c38"/>
+              <rect x="62" y="84" width="18" height="20" rx="2" fill="#ffe1ae" stroke="#b85c38" stroke-width="1.6"/>
+              <rect x="120" y="84" width="18" height="20" rx="2" fill="#ffe1ae" stroke="#b85c38" stroke-width="1.6"/>
+              <path d="M71 84v20M62 94h18M129 84v20M120 94h18" stroke="#b85c38" stroke-width="1.2"/>
+              <rect class="a-glow" x="87" y="88" width="26" height="50" fill="#ffcf87"/>
+              <g class="a-door">
+                <rect x="87" y="88" width="26" height="50" fill="#9c4a24"/>
+                <rect x="92" y="95" width="16" height="16" fill="none" stroke="#e8a877" stroke-width="1.4"/>
+                <circle cx="108" cy="114" r="2.4" fill="#f2c14e"/>
+              </g>
+              <g class="a-sway-b" fill="#5d8a4c">
+                <path d="M34 138q-8-26 4-42q6 22 2 42Z"/><path d="M44 138q-2-24 12-36q0 22-6 36Z"/>
+              </g>
+              <g class="a-sway-b" style="animation-delay:1s" fill="#6f9c58">
+                <path d="M166 138q8-26-4-42q-6 22-2 42Z"/><path d="M156 138q2-24-12-36q0 22 6 36Z"/>
+              </g>
+              <ellipse cx="100" cy="142" rx="14" ry="3.4" fill="#d9a877"/>
+              <ellipse cx="100" cy="147" rx="20" ry="3.4" fill="#c99668"/>
+            </svg>
+          </div>
+          <div class="names script">Rumah Baru</div>
+          <div class="date">Syukuran &amp; Doa Bersama</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Tasyakuran Terracotta</h3>
+          <p>Pintu rumah terbuka dengan cahaya hangat, daun tropis bergoyang dan berjatuhan, parallax saat scroll.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/tasyakuran.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Tasyakuran%20Terracotta"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="template-anak">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="orn">✦ ✦ ✦</div>
+      <h2>Template Anak Motion</h2>
+      <p>Tema favorit si kecil dengan animasi interaktif yang bisa diketuk — cocok untuk ulang tahun, aqiqah, dan khitanan anak.</p>
+    </div>
+    <div class="tpl-grid">
+
+      <article class="tpl">
+        <div class="cover c-dino">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Birthday Adventure</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Telur dinosaurus menetas dengan bayi dino">
+              <ellipse cx="42" cy="140" rx="66" ry="16" fill="#9fd3a8"/>
+              <ellipse cx="162" cy="142" rx="62" ry="15" fill="#8cc79a"/>
+              <g class="a-sway-b" fill="#4e9464"><path d="M24 140q-6-24 4-40q6 20 2 40Z"/><path d="M34 140q0-22 12-34q2 20-4 34Z"/></g>
+              <g class="a-sway-b" style="animation-delay:.8s" fill="#4e9464"><path d="M176 140q6-24-4-40q-6 20-2 40Z"/><path d="M166 140q0-22-12-34q-2 20 4 34Z"/></g>
+              <g class="a-egg">
+                <circle cx="100" cy="80" r="21" fill="#5cb878"/>
+                <ellipse cx="100" cy="90" rx="13" ry="9" fill="#8fd3a2"/>
+                <path d="M84 64l5-11 6 9M98 59l5-11 6 10M111 64l6-9 4 11" fill="#f2c14e" stroke="#d9a52e" stroke-width="1.2" stroke-linejoin="round"/>
+                <circle cx="92" cy="78" r="3" fill="#22402c"/><circle cx="108" cy="78" r="3" fill="#22402c"/>
+                <circle cx="93" cy="77" r="1.1" fill="#fff"/><circle cx="109" cy="77" r="1.1" fill="#fff"/>
+                <circle cx="84" cy="87" r="4" fill="#f7a8c4" opacity=".8"/><circle cx="116" cy="87" r="4" fill="#f7a8c4" opacity=".8"/>
+                <path d="M94 91q6 5 12 0" fill="none" stroke="#22402c" stroke-width="2" stroke-linecap="round"/>
+                <path d="M68 98l13 10 12-11 12 11 12-11 13 9q3 28-30 29q-33-1-32-37Z" fill="#fff3d6" stroke="#e3c98f" stroke-width="1.8"/>
+                <circle cx="84" cy="118" r="4.5" fill="#f2d492"/><circle cx="112" cy="124" r="3.6" fill="#f2d492"/>
+                <g class="a-shell">
+                  <path d="M70 76q4-26 30-27q26 1 30 27l-13-8-11 9-12-9-12 9Z" fill="#fff3d6" stroke="#e3c98f" stroke-width="1.8"/>
+                  <circle cx="92" cy="60" r="4" fill="#f2d492"/><circle cx="112" cy="66" r="3" fill="#f2d492"/>
+                </g>
+              </g>
+              <g fill="#7ab889"><ellipse cx="56" cy="140" rx="6" ry="3.4"/><ellipse cx="70" cy="146" rx="6" ry="3.4"/><ellipse cx="136" cy="146" rx="6" ry="3.4"/><ellipse cx="150" cy="140" rx="6" ry="3.4"/></g>
+            </svg>
+          </div>
+          <div class="names script">Raka</div>
+          <div class="date">Ulang Tahun ke-6</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Anak Dino</h3>
+          <p>Telur bergoyang lalu menetas saat dibuka, dino berjalan melintasi layar meninggalkan jejak kaki.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/dino.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Anak%20Dino"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-antariksa">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Space Mission</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Roket meluncur di antara planet dan bintang">
+              <circle class="a-twinkle" cx="26" cy="30" r="2.6" fill="#fff"/>
+              <circle class="a-twinkle" style="animation-delay:.5s" cx="58" cy="16" r="2" fill="#ffe9a8"/>
+              <circle class="a-twinkle" style="animation-delay:1s" cx="150" cy="66" r="2.4" fill="#fff"/>
+              <circle class="a-twinkle" style="animation-delay:.3s" cx="34" cy="82" r="2" fill="#bcd2ff"/>
+              <path class="a-twinkle" style="animation-delay:.8s" d="M176 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#ffe9a8"/>
+              <g class="a-shoot"><path d="M188 18l-26 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="188" cy="18" r="3" fill="#fff"/></g>
+              <path d="M172 26a15 15 0 1 0 9 24a12 12 0 1 1-9-24Z" fill="#f2e3ae"/>
+              <g class="a-bob" style="animation-delay:.6s">
+                <circle cx="38" cy="118" r="17" fill="#8f7fe8"/>
+                <path d="M26 108q12 7 24 1M24 122q14 7 28 0" fill="none" stroke="#b3a6f2" stroke-width="3"/>
+                <ellipse cx="38" cy="118" rx="27" ry="7" fill="none" stroke="#e9c46a" stroke-width="3" transform="rotate(-14 38 118)"/>
+              </g>
+              <g class="a-rocket">
+                <path class="a-flame" d="M92 96q8 26 8 30q0-4 8-30q-8 5-16 0Z" fill="#ff9a3c"/>
+                <path class="a-flame" style="animation-delay:.2s" d="M96 96q4 16 4 19q0-3 4-19q-4 3-8 0Z" fill="#ffd23c"/>
+                <path d="M84 78q-14 4-16 22q10-6 18-4Z" fill="#e85d75"/>
+                <path d="M116 78q14 4 16 22q-10-6-18-4Z" fill="#e85d75"/>
+                <path d="M100 12q19 26 18 66q0 14-4 18H86q-4-4-4-18q-1-40 18-66Z" fill="#f4f7ff"/>
+                <path d="M100 12q10 13 15 30H85q5-17 15-30Z" fill="#e85d75"/>
+                <circle cx="100" cy="62" r="10" fill="#7fc8e8" stroke="#c9d6f2" stroke-width="3"/>
+                <circle cx="96" cy="58" r="3" fill="#eaf7ff"/>
+                <rect x="86" y="86" width="28" height="7" rx="3" fill="#c9d6f2"/>
+              </g>
+              <g fill="#dfe6ff" opacity=".85"><ellipse class="a-bob" cx="78" cy="136" rx="16" ry="7"/><ellipse class="a-bob" style="animation-delay:.7s" cx="104" cy="140" rx="20" ry="8"/><ellipse class="a-bob" style="animation-delay:1.2s" cx="128" cy="135" rx="14" ry="6"/></g>
+            </svg>
+          </div>
+          <div class="names script">Arka</div>
+          <div class="date">Ulang Tahun ke-7</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Anak Antariksa</h3>
+          <p>Roket meluncur saat dibuka, bintang jatuh berkala, astronaut melayang sambil melambai.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/antariksa.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Anak%20Antariksa"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-unicorn">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Magical Birthday</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Unicorn berlari di bawah pelangi">
+              <g fill="none" stroke-linecap="round" stroke-width="9">
+                <path class="a-rainbow" d="M22 132a78 78 0 0 1 156 0" stroke="#f78fb8"/>
+                <path class="a-rainbow" style="animation-delay:.25s" d="M32 132a68 68 0 0 1 136 0" stroke="#f9b26b"/>
+                <path class="a-rainbow" style="animation-delay:.5s" d="M42 132a58 58 0 0 1 116 0" stroke="#f7dd6b"/>
+                <path class="a-rainbow" style="animation-delay:.75s" d="M52 132a48 48 0 0 1 96 0" stroke="#8fd8a8"/>
+                <path class="a-rainbow" style="animation-delay:1s" d="M62 132a38 38 0 0 1 76 0" stroke="#8fc8f2"/>
+              </g>
+              <path class="a-twinkle" d="M30 40l2.2 5.6 5.6 2.2-5.6 2.2L30 56l-2.2-6-5.6-2.2 5.6-2.2Z" fill="#e9c46a"/>
+              <path class="a-twinkle" style="animation-delay:.7s" d="M172 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#e9c46a"/>
+              <g class="a-trot">
+                <path d="M72 82q-18 2-22 22q12-2 16-10q2 10 10 14q-6-14-4-26Z" fill="#c99bf2"/>
+                <rect class="a-leg" x="80" y="98" width="8" height="26" rx="4" fill="#ffffff"/>
+                <rect class="a-leg2" x="94" y="98" width="8" height="26" rx="4" fill="#f3e8fb"/>
+                <rect class="a-leg2" x="112" y="98" width="8" height="26" rx="4" fill="#ffffff"/>
+                <rect class="a-leg" x="124" y="98" width="8" height="26" rx="4" fill="#f3e8fb"/>
+                <ellipse cx="104" cy="88" rx="32" ry="18" fill="#ffffff"/>
+                <path d="M124 76l14-22 12 8-10 24Z" fill="#ffffff"/>
+                <ellipse cx="146" cy="58" rx="15" ry="10.5" fill="#ffffff" transform="rotate(18 146 58)"/>
+                <ellipse cx="157" cy="64" rx="7" ry="5.5" fill="#fbd3e6" transform="rotate(18 157 64)"/>
+                <path d="M140 46l4-20 8 16Z" fill="#f2c14e" stroke="#d9a52e" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M132 50q-12 4-14 18q8-2 10 6q-2-14 8-20Z" fill="#f78fb8"/>
+                <path d="M126 66q-10 6-10 18q7-4 10 3q0-13 6-19Z" fill="#8fc8f2"/>
+                <circle cx="148" cy="56" r="2.6" fill="#4a2c52"/>
+                <circle cx="140" cy="64" r="4" fill="#f7a8c4" opacity=".85"/>
+                <path d="M84 82l2.4 5 5 2.4-5 2.4L84 97l-2.4-5.2-5-2.4 5-2.4Z" fill="#f2c14e"/>
+              </g>
+              <g fill="#ffffff"><ellipse cx="28" cy="134" rx="20" ry="10"/><ellipse cx="46" cy="130" rx="16" ry="9"/><ellipse cx="172" cy="134" rx="20" ry="10"/><ellipse cx="154" cy="130" rx="16" ry="9"/></g>
+            </svg>
+          </div>
+          <div class="names script">Kirana</div>
+          <div class="date">Ulang Tahun ke-5</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Anak Unicorn</h3>
+          <p>Pelangi menggambar dirinya sambil unicorn berlari menyusuri lengkungnya, sparkle mengikuti ketukan.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/unicorn.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Anak%20Unicorn"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-safari">
+          <span class="badge-motion">✦ MOTION</span>
+          <div class="kicker">Safari Party</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Jerapah berjalan di savana saat matahari terbit">
+              <g class="a-sun"><circle cx="156" cy="42" r="19" fill="#f49b3c"/><circle cx="156" cy="42" r="26" fill="#f49b3c" opacity=".22"/></g>
+              <path class="a-bob" d="M52 34q5-6 10 0q5-6 10 0M84 24q4-5 8 0q4-5 8 0" fill="none" stroke="#7a4a1e" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M40 140q2-34 12-52M52 88q-14-8-26-6M52 88q12-12 28-12" fill="none" stroke="#8a5a2e" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#7d9b4a"><ellipse cx="34" cy="74" rx="30" ry="11"/><ellipse cx="66" cy="68" rx="28" ry="10"/></g>
+              <g class="a-sway">
+                <path d="M62 76v10" stroke="#8a5a2e" stroke-width="2"/>
+                <circle cx="62" cy="94" r="7" fill="#b07a45"/><ellipse cx="62" cy="106" rx="7" ry="9" fill="#b07a45"/>
+                <circle cx="55" cy="92" r="3.4" fill="#b07a45"/><circle cx="69" cy="92" r="3.4" fill="#b07a45"/>
+                <ellipse cx="62" cy="96" rx="4.6" ry="3.6" fill="#e8c9a0"/>
+                <path d="M68 112q12 2 10-10" fill="none" stroke="#8a5a2e" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <ellipse cx="104" cy="142" rx="96" ry="12" fill="#e0aa5e"/>
+              <g class="a-walk">
+                <rect class="a-leg" x="104" y="102" width="8" height="36" rx="4" fill="#e8a94e"/>
+                <rect class="a-leg2" x="118" y="102" width="8" height="36" rx="4" fill="#dd9a3e"/>
+                <rect class="a-leg2" x="138" y="102" width="8" height="36" rx="4" fill="#e8a94e"/>
+                <rect class="a-leg" x="150" y="102" width="8" height="36" rx="4" fill="#dd9a3e"/>
+                <path d="M98 88q-10 14-6 30" fill="none" stroke="#c9852e" stroke-width="3.4" stroke-linecap="round"/>
+                <ellipse cx="130" cy="92" rx="31" ry="17" fill="#f0b45c"/>
+                <path d="M150 84l16-40 13 5-12 42Z" fill="#f0b45c"/>
+                <ellipse cx="176" cy="44" rx="13" ry="9" fill="#f0b45c" transform="rotate(16 176 44)"/>
+                <ellipse cx="186" cy="49" rx="6.4" ry="5" fill="#f7d9a8" transform="rotate(16 186 49)"/>
+                <path d="M166 36l-3-10M175 34l0-11" stroke="#c9852e" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="162" cy="25" r="3.6" fill="#c9852e"/><circle cx="175" cy="22" r="3.6" fill="#c9852e"/>
+                <circle cx="176" cy="42" r="2.4" fill="#4a2c10"/>
+                <g fill="#c9852e"><circle cx="116" cy="86" r="5.4"/><circle cx="134" cy="96" r="6.4"/><circle cx="146" cy="84" r="4.6"/><circle cx="158" cy="64" r="4"/><circle cx="166" cy="52" r="3.4"/><circle cx="124" cy="100" r="4.4"/></g>
+              </g>
+              <path d="M18 142q3-12 7 0M172 144q3-12 7 0M92 146q3-10 6 0" fill="none" stroke="#a8742e" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="names script">Nara</div>
+          <div class="date">Ulang Tahun ke-4</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Anak Safari</h3>
+          <p>Matahari terbit saat dibuka, jerapah dan hewan savana berjalan di horizon, monyet berayun.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/safari.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Anak%20Safari"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tpl">
+        <div class="cover c-laut">
+          <span class="badge-motion">✦ MOTION</span>
+          <span class="bubble" style="left:12%;width:14px;height:14px;animation-duration:4.6s"></span>
+          <span class="bubble" style="left:26%;width:9px;height:9px;animation-duration:3.8s;animation-delay:1.2s"></span>
+          <span class="bubble" style="left:70%;width:11px;height:11px;animation-duration:4.2s;animation-delay:.6s"></span>
+          <span class="bubble" style="left:86%;width:16px;height:16px;animation-duration:5s;animation-delay:1.8s"></span>
+          <div class="kicker">Under the Sea</div>
+          <div class="scene">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Ikan berenang dan ubur-ubur di bawah laut">
+              <g fill="#ffffff" opacity=".16"><polygon points="38,0 58,0 34,120 16,120"/><polygon points="96,0 112,0 100,120 84,120"/><polygon points="152,0 170,0 168,120 150,120"/></g>
+              <g class="a-swim">
+                <path d="M14 52q18-15 38 0q-20 15-38 0Z" fill="#ff9a3c"/>
+                <polygon points="16,52 2,40 2,64" fill="#f27b2e"/>
+                <path d="M34 42q6 10 0 20" fill="none" stroke="#fff" stroke-width="3.4"/>
+                <circle cx="44" cy="49" r="2.8" fill="#173a4a"/>
+              </g>
+              <g class="a-swim2">
+                <path d="M52 98q-16-13-34 0q18 13 34 0Z" fill="#3ec6b8"/>
+                <polygon points="50,98 63,88 63,108" fill="#2aa79b"/>
+                <circle cx="25" cy="95" r="2.5" fill="#173a4a"/>
+              </g>
+              <g class="a-bob">
+                <g class="a-jelly">
+                  <path d="M146 44a17 15 0 0 1 34 0q-8 5-17 0q-9 5-17 0Z" fill="#f7a8d8" opacity=".92"/>
+                  <circle cx="157" cy="36" r="2.2" fill="#4a2c52"/><circle cx="169" cy="36" r="2.2" fill="#4a2c52"/>
+                </g>
+                <path d="M152 48q-4 12 0 24M163 50q4 12 0 24M174 48q-4 12 0 24" fill="none" stroke="#f7a8d8" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="a-sway-b" fill="none" stroke="#2e9e6b" stroke-width="5" stroke-linecap="round">
+                <path d="M22 146q-6-26 2-44"/><path d="M34 146q4-22-2-38"/>
+              </g>
+              <g class="a-sway-b" style="animation-delay:1s" fill="none" stroke="#37b57c" stroke-width="5" stroke-linecap="round">
+                <path d="M182 146q6-26-2-44"/><path d="M170 146q-4-22 2-38"/>
+              </g>
+              <ellipse cx="100" cy="148" rx="104" ry="13" fill="#f2ddae"/>
+              <g stroke="#f2789f" stroke-width="4.4" stroke-linecap="round" fill="none">
+                <path d="M62 146v-18M62 136l-10-8M62 132l10-10"/>
+                <path d="M140 146v-14M140 138l9-7"/>
+              </g>
+              <path d="M96 142l2.6 5.4 5.8.8-4.2 4 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4 5.8-.8Z" fill="#f49b3c"/>
+            </svg>
+          </div>
+          <div class="names script">Samudra</div>
+          <div class="date">Ulang Tahun ke-6</div>
+        </div>
+        <div class="tpl-body">
+          <h3>Anak Dunia Laut</h3>
+          <p>Layar menyelam ke bawah laut saat dibuka, gelembung naik, ikan dan penyu berenang melintas.</p>
+          <div class="tpl-actions">
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://dedemanyuk-dotcom.github.io/undangan-pernikahan-windi-raffy/laut.html?to=Tamu+Undangan">Lihat Demo</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285219834880?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20template%20Anak%20Dunia%20Laut"><svg><use href="#i-wa"/></svg>Pesan Ini</a>
           </div>
         </div>
       </article>
